@@ -26,7 +26,7 @@
   },
   "type": "module",
   "bin": {
-    "stryker-abap": "./dist/bin.js"
+    "stryker-abap": "dist/bin.js"
   },
   "exports": {
     ".": {
