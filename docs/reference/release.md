@@ -4,7 +4,7 @@ The six packages `@abap/stryker-*` are versioned with [Changesets](https://githu
 
 ## Access
 
-`.changeset/config.json` sets `"access": "restricted"`: published packages are visible only to members of the npm organisation `@abap` (requires a paid npm org account). To make them public, set `"access": "public"` and publish again.
+`.changeset/config.json` sets `"access": "public"`: everyone can install the published packages. Without this setting, npm would publish packages with a scope such as `@abap` as restricted, visible only to members of the organisation.
 
 ## Process
 
@@ -17,7 +17,7 @@ A push to `main` never publishes anything; only the manually started job `publis
 
 ## Prerequisites
 
-- **npm login, preferably trusted publishing (OIDC):** on npmjs.com, for each package under "Settings → Trusted publishing", add GitHub Actions with the repository `tobiashofmann/stryker-abap`, the workflow `release.yml` and the environment `npm-publish`. The job `publish` has `id-token: write` for this and installs npm 12.2.2 (trusted publishing needs npm 11.5.1 or later); no token is needed then. `repository.url` in the `package.json` files must match the repository exactly (it does). A newly added trusted publisher expires if nothing is published within two days. Whether npm allows trusted publishing for packages with `access: restricted` is not stated explicitly in the npm docs; check before the first release. The setting exists per package; if a package does not exist on npm yet, the first publication may need the token below.
+- **npm login, preferably trusted publishing (OIDC):** on npmjs.com, for each package under "Settings → Trusted publishing", add GitHub Actions with the repository `tobiashofmann/stryker-abap`, the workflow `release.yml` and the environment `npm-publish`. The job `publish` has `id-token: write` for this and installs npm 12.2.2 (trusted publishing needs npm 11.5.1 or later); no token is needed then. `repository.url` in the `package.json` files must match the repository exactly (it does). A newly added trusted publisher expires if nothing is published within two days. The setting exists per package; a package has to exist on npm first, so the first version is published by hand (below).
 - **Fallback: secret `NPM_TOKEN`** with a granular npm access token (write access to `@abap/*`). Classic tokens ("Automation") no longer exist since November 2025; as announced, npm wants to end direct publishing with granular tokens that bypass two-factor authentication by 2027-02-28. So prefer trusted publishing.
 - **GitHub:** Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests", so the workflow can open the version pull request. Settings → Environments → create `npm-publish` with "Required reviewers" (the maintainer) and only `main` as allowed branch; store the secret `NPM_TOKEN` there instead of in the repository, if used.
 
@@ -33,5 +33,16 @@ Every package contains `README.md`, `LICENSE`, `NOTICE` and, after the first `ve
 ## First release
 
 The first release is `0.1.0` for all six packages; the versions and changelogs are already set (`npm run version-packages`), only step 4, publishing, is left. Under SemVer, a `0.x` version marks an API that is not stable yet: a new function, new mutators (they can lower a project's score) or an incompatible change raise the minor version (`0.2.0`), fixes the patch version (`0.1.1`). `1.0.0` follows when options, mutator names and file formats have been stable for a while. The root `package.json` has no version, because it is never published; the version of the project is the tag `v<version>`.
+
+Publish the first version from a fresh clone, with an npm account that may write to `@abap`:
+
+```sh
+npm login
+git clone https://github.com/tobiashofmann/stryker-abap.git stryker-release
+cd stryker-release
+npm ci
+npm test
+npm run release
+```
 
 Until then, the packages are built from a clone: [Quickstart, "Install"](../quickstart.md#1-install).

@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@changesets/config/schema.json",
   "baseBranch": "main",
-  "access": "restricted",
+  "access": "public",
   "format": "prettier",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
