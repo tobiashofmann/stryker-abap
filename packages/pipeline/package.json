@@ -1,0 +1,55 @@
+{
+  "name": "@abap/stryker-pipeline",
+  "version": "0.1.0",
+  "description": "Build pipeline of stryker-abap: schemata, optional downport, transpile, JS postprocessor, mutant mapping",
+  "keywords": [
+    "abap",
+    "mutation-testing",
+    "stryker",
+    "off-stack ABAP",
+    "abap-unit",
+    "transpiler"
+  ],
+  "author": {
+    "name": "Tobias Hofmann",
+    "url": "https://www.itsfullofstars.de"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tobiashofmann/stryker-abap.git",
+    "directory": "packages/pipeline"
+  },
+  "homepage": "https://github.com/tobiashofmann/stryker-abap#readme",
+  "bugs": {
+    "url": "https://github.com/tobiashofmann/stryker-abap/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "dependencies": {
+    "@abap/stryker-abap-lib": "0.1.0",
+    "@abap/stryker-engine": "0.1.0",
+    "@abaplint/cli": "2.120.153",
+    "@abaplint/runtime": "2.15.6",
+    "@abaplint/transpiler-cli": "2.15.6",
+    "@babel/parser": "8.1.6",
+    "istanbul-lib-coverage": "3.2.2",
+    "istanbul-lib-report": "3.0.1",
+    "istanbul-reports": "3.2.0"
+  },
+  "devDependencies": {
+    "@types/istanbul-lib-coverage": "2.0.6",
+    "@types/istanbul-lib-report": "3.0.3",
+    "@types/istanbul-reports": "3.0.4"
+  }
+}

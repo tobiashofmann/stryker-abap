@@ -1,0 +1,52 @@
+{
+  "name": "@abap/stryker-plugin",
+  "version": "0.1.0",
+  "description": "StrykerJS plugins of stryker-abap: Ignore plugin abap-markers, TestRunner abap-unit, reporters abap-json, abap-html, abap-clear-text, abap-dashboard",
+  "keywords": [
+    "abap",
+    "mutation-testing",
+    "stryker",
+    "off-stack ABAP",
+    "abap-unit",
+    "stryker-plugin",
+    "stryker-reporter",
+    "stryker-test-runner"
+  ],
+  "author": {
+    "name": "Tobias Hofmann",
+    "url": "https://www.itsfullofstars.de"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tobiashofmann/stryker-abap.git",
+    "directory": "packages/stryker-plugin"
+  },
+  "homepage": "https://github.com/tobiashofmann/stryker-abap#readme",
+  "bugs": {
+    "url": "https://github.com/tobiashofmann/stryker-abap/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "schema",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "dependencies": {
+    "@abap/stryker-engine": "0.1.0",
+    "@stryker-mutator/api": "10.1.1",
+    "mutation-testing-elements": "3.8.4",
+    "mutation-testing-metrics": "3.8.4",
+    "mutation-testing-report-schema": "3.8.4"
+  },
+  "peerDependencies": {
+    "@stryker-mutator/core": "~10.1.1"
+  }
+}

@@ -1,0 +1,87 @@
+name: Release
+
+# Job "version", on every push to main: opens or updates the pull request "Version packages" from the changesets in
+# .changeset/. It cannot publish: no id-token, no npm token.
+# Job "publish", only when started by hand (Actions → Release → Run workflow) on main, after that pull request is
+# merged: publishes the versions not yet on npm, in the environment npm-publish (protect it with required reviewers).
+# npm login: trusted publishing (OIDC) or, as fallback, the secret NPM_TOKEN; docs/reference/release.md.
+# Actions are pinned to commit SHAs.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: release-${{ github.ref }}
+
+permissions: {}
+
+jobs:
+  version:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run ci
+      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          version-script: npm run version-packages
+          commit-message: Version packages
+          pr-title: Version packages
+          create-github-releases: false
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - name: No open changesets (merge the pull request "Version packages" first)
+        run: |
+          open=$(find .changeset -name '*.md' ! -name README.md)
+          if [ -n "$open" ]; then
+            echo "::error::open changesets: $open"
+            exit 1
+          fi
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later
+      - run: npm install -g npm@12.2.2 --ignore-scripts
+      # No install scripts of dependencies in the job that can publish
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      # Publishes every package whose version is not on npm yet and tags it (@abap/stryker-cli@<version>, …)
+      - run: npm run release
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # All packages share one version (fixed group): one tag v<version> and one GitHub release for it, which
+      # `npx skills add tobiashofmann/stryker-abap@v<version>` can also install the skills from.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push origin --tags
+          version=$(node -p "require('./packages/cli/package.json').version")
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "v$version exists already"
+            exit 0
+          fi
+          git tag "v$version"
+          git push origin "v$version"
+          gh release create "v$version" --title "v$version" --notes-file packages/cli/CHANGELOG.md

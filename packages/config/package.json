@@ -1,0 +1,46 @@
+{
+  "name": "@abap/stryker-config",
+  "version": "0.1.0",
+  "description": "defineAbapConfig() for stryker-abap: a Stryker configuration for ABAP mutation testing",
+  "keywords": [
+    "abap",
+    "mutation-testing",
+    "stryker",
+    "off-stack ABAP",
+    "abap-unit",
+    "config"
+  ],
+  "author": {
+    "name": "Tobias Hofmann",
+    "url": "https://www.itsfullofstars.de"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tobiashofmann/stryker-abap.git",
+    "directory": "packages/config"
+  },
+  "homepage": "https://github.com/tobiashofmann/stryker-abap#readme",
+  "bugs": {
+    "url": "https://github.com/tobiashofmann/stryker-abap/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "dependencies": {
+    "@abap/stryker-engine": "0.1.0",
+    "@abap/stryker-pipeline": "0.1.0",
+    "@abap/stryker-plugin": "0.1.0",
+    "@stryker-mutator/api": "10.1.1",
+    "ajv": "8.20.0"
+  }
+}

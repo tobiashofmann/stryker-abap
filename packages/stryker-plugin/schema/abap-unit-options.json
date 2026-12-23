@@ -1,0 +1,235 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "AbapStrykerOptions",
+  "type": "object",
+  "properties": {
+    "abapUnit": {
+      "title": "AbapUnitRunnerOptions",
+      "description": "Options of the TestRunner abap-unit (stryker-abap); defineAbapConfig sets them from `abap.workDir` and `abap.authorityCheck`, so set them by hand only without defineAbapConfig",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "outDir": {
+          "description": "Output folder of stryker-abap prepare, relative to the project; with defineAbapConfig use `abap.workDir`",
+          "type": "string",
+          "default": ".stryker-abap"
+        },
+        "authorityCheck": {
+          "description": "Check authorizations: AUTHORITY-CHECK fails unless the test grants the authorization; default every AUTHORITY-CHECK passes (open-abap); with defineAbapConfig use `abap.authorityCheck`",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "default": {}
+    },
+    "abap": {
+      "description": "ABAP options of stryker-abap (defineAbapConfig, stryker-abap prepare/run)",
+      "type": "object",
+      "properties": {
+        "sourceDirs": {
+          "description": "Folders with the ABAP sources in abapGit format, relative to the project; what `mutate` matches is mutated; default `['src']`",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dependencyDirs": {
+          "description": "ABAP folders the code needs but which are not mutated (Z objects of other packages, DDIC stubs): loaded, checked and transpiled; may lie outside the project",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "workDir": {
+          "description": "Folder for schemata, transpiled code, `mapping.json`, `tests.json` and caches, relative to the project; default `.stryker-abap`. A folder of its own: each build deletes its folders `abap` and `output`",
+          "type": "string"
+        },
+        "mutate": {
+          "description": "Set by `defineAbapConfig` from Stryker's `mutate` (ABAP globs); not meant to be set by hand",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mutators": {
+          "description": "Mutators and operators to use: `include`/`exclude` with a group or `Group.Operator`; default all except those off by default",
+          "type": "object",
+          "properties": {
+            "include": {
+              "description": "Groups or `Group.Operator` to switch on, also those off by default",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "exclude": {
+              "description": "Groups or `Group.Operator` to switch off",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "version": {
+          "description": "ABAP version of the sources for parser and syntax check, as in abaplint, e.g. `v758` or `Cloud`; default `v757`",
+          "enum": [
+            "open-abap",
+            "v700",
+            "v702",
+            "v740sp02",
+            "v740sp05",
+            "v740sp08",
+            "v750",
+            "v751",
+            "v752",
+            "v753",
+            "v754",
+            "v755",
+            "v756",
+            "v757",
+            "v758",
+            "v816",
+            "Cloud"
+          ]
+        },
+        "downport": {
+          "description": "Downport to an older ABAP version before transpiling: `true` or `{ version }` (default `v702`); default off",
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "transpileConfig": {
+          "description": "The `abap_transpile.json` of the project, relative to it: its file filters (for `sourceDirs`), skipped tests, setup and transpiler options (`unknownTypes`, …) apply; its folders and `libs` do not",
+          "type": "string"
+        },
+        "skipTests": {
+          "description": "Unit tests that do not run, e.g. because they fail on Node.js without mutants; same form as `skip` in `abap_transpile.json`",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "object": { "description": "Object with the test class", "type": "string" },
+              "class": { "description": "Local test class", "type": "string" },
+              "method": { "description": "Test method", "type": "string" },
+              "note": { "description": "Reason, only for readers", "type": "string" }
+            },
+            "required": ["object", "class", "method"],
+            "additionalProperties": false
+          }
+        },
+        "skipCritical": {
+          "description": "Leave out test classes with `RISK LEVEL CRITICAL`, e.g. those that change a system; default `false`",
+          "type": "boolean"
+        },
+        "setup": {
+          "description": "Module the test run calls first, e.g. to connect a database for Open SQL",
+          "type": "object",
+          "properties": {
+            "filename": {
+              "description": "Module file, relative to the project",
+              "type": "string"
+            },
+            "preFunction": {
+              "description": "Exported function the test run calls before the tests",
+              "type": "string"
+            }
+          },
+          "required": ["filename", "preFunction"],
+          "additionalProperties": false
+        },
+        "openAbap": {
+          "description": "open-abap (standard classes for the transpiler): `{ dir }` own checkout, `{ url }` mirror, `{ commit }`, `false` without; default cloned from GitHub into `workDir/cache`",
+          "oneOf": [
+            {
+              "const": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "dir": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "commit": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "authorityCheck": {
+          "description": "Check authorizations: `AUTHORITY-CHECK` fails unless the test grants the authorization; default `false` (every check passes)",
+          "type": "boolean"
+        },
+        "customRules": {
+          "description": "Files with declarative rules (stryker-abap.rules.json), relative to the project",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mutatorPlugins": {
+          "description": "Globs of modules with own mutators (defineAbapMutator), relative to the project",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cache": {
+          "description": "Reuse the last build in `workDir` when sources, config and versions are unchanged; default `true`",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "abapHtmlReporter": {
+      "description": "Options of the reporter abap-html (stryker-abap)",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fileName": {
+          "description": "File of the ABAP report (HTML), relative to the project",
+          "type": "string",
+          "default": "reports/mutation/mutation.html"
+        }
+      },
+      "default": {}
+    },
+    "abapClearTextReporter": {
+      "description": "Options of the reporter abap-clear-text (stryker-abap); the other parts follow clearTextReporter",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reportMutatorTable": {
+          "description": "Print a score table per mutator group and operator",
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "default": {}
+    },
+    "abapJsonReporter": {
+      "description": "Options of the reporter abap-json (stryker-abap)",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fileName": {
+          "description": "File of the ABAP report (JSON), relative to the project",
+          "type": "string",
+          "default": "reports/mutation/mutation.json"
+        }
+      },
+      "default": {}
+    }
+  }
+}

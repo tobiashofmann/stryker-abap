@@ -1,0 +1,6 @@
+stryker-abap
+Copyright 2026 Tobias Hofmann
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+stryker-abap is a community project. It is not affiliated with or endorsed by the Stryker Mutator team. It builds on StrykerJS (Apache-2.0), abaplint, the abaplint transpiler and runtime (MIT) and open-abap (MIT).

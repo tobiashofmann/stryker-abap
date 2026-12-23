@@ -1,0 +1,148 @@
+{
+  "libs": {
+    "open-abap-core": {
+      "url": "https://github.com/open-abap/open-abap-core",
+      "commit": "73e0289030c33db171ef4f5b038d8251eb26d5ed"
+    },
+    "express-icf-shim": {
+      "url": "https://github.com/open-abap/express-icf-shim",
+      "commit": "974041b5188a98a323c795d98f0d9a2cc9989b17"
+    },
+    "open-abap-rap": {
+      "url": "https://github.com/open-abap/open-abap-rap",
+      "commit": "756508b6c36e03f55aa003778ffc10714b95565d"
+    },
+    "open-abap-sadl": {
+      "url": "https://github.com/open-abap/open-abap-sadl",
+      "commit": "8786897b858c082a253d5a1c78e0463c98e8a493"
+    },
+    "open-abap-bal": {
+      "url": "https://github.com/open-abap/open-abap-bal",
+      "commit": "1ceb3adde672f82ce6ecfc3569d8ed5ebbe5238f"
+    },
+    "open-abap-gui": {
+      "url": "https://github.com/open-abap/open-abap-gui",
+      "commit": "9fee35408e0238d1b81a1ee7f5c5f0927769c0b1"
+    },
+    "open-abap-seo": {
+      "url": "https://github.com/open-abap/open-abap-seo",
+      "commit": "d83f551517eb6f9c2de9ecf249681400a1b61d45"
+    },
+    "abapGit-web-classic": {
+      "url": "https://github.com/abapGit/abapGit-web-classic",
+      "commit": "7c1fd8ab07e0d4257c4bdf237de3cf187156b050"
+    }
+  },
+  "projects": {
+    "abap-string-interpreter": {
+      "url": "https://github.com/MagPasulke/abap-string-interpreter",
+      "commit": "1589550b082af6f9f241eaf6d877966695fade8e",
+      "libs": ["express-icf-shim", "open-abap-rap", "open-abap-sadl"],
+      "abap": {
+        "version": "v758",
+        "transpileConfig": "abap_transpile.json"
+      },
+      "expect": {
+        "tests": 102,
+        "minMutants": 600,
+        "minScore": 33,
+        "maxTimeouts": 0
+      }
+    },
+    "abap-openapi": {
+      "url": "https://github.com/abap-openapi/abap-openapi",
+      "commit": "e63a4c51487313f85ff5f62127d222dcf5de0bd8",
+      "libs": [],
+      "abap": {
+        "transpileConfig": "abap_transpile.json"
+      },
+      "expect": {
+        "tests": 27,
+        "minMutants": 2800,
+        "minScore": 13,
+        "maxTimeouts": 20
+      }
+    },
+    "abap-file-formats-tools": {
+      "url": "https://github.com/SAP/abap-file-formats-tools",
+      "commit": "14aa4aac3dce9d07fa119b976ca5cb84234bfb53",
+      "libs": [],
+      "abap": {
+        "dependencyDirs": ["deps"],
+        "transpileConfig": "test/abap_transpile.json"
+      },
+      "run": [
+        "src/**/zcl_aff_abap_doc_parser.clas.*",
+        "src/**/zcl_aff_conditions.clas.*",
+        "src/**/zcl_aff_generator.clas.*",
+        "src/**/zcl_aff_log.clas.*"
+      ],
+      "expect": {
+        "tests": 191,
+        "minMutants": 4800,
+        "minMutantsRun": 1400,
+        "minScore": 75,
+        "maxTimeouts": 30
+      }
+    },
+    "abap2xlsx": {
+      "url": "https://github.com/abap2xlsx/abap2xlsx",
+      "commit": "ec592a416f3876d96f9d815f6478cce267297d16",
+      "libs": [],
+      "mutate": ["src/**"],
+      "abap": {
+        "sourceDirs": ["src", "test"],
+        "transpileConfig": "abap_transpile.json",
+        "skipTests": [
+          {
+            "object": "ZCL_EXCEL_COMMON",
+            "class": "lcl_excel_common_test",
+            "method": "date_to_excel_string6",
+            "note": "red on Node.js without mutants too"
+          },
+          {
+            "object": "ZCL_EXCEL_COMMON",
+            "class": "lcl_excel_common_test",
+            "method": "excel_string_to_time5",
+            "note": "red on Node.js without mutants too"
+          }
+        ]
+      },
+      "run": ["src/**/zcl_excel_common.clas.*", "src/**/zcl_excel_collection.clas.*", "src/**/zcl_excel.clas.*"],
+      "expect": {
+        "tests": 152,
+        "minMutants": 16000,
+        "minMutantsRun": 1200,
+        "minScore": 50,
+        "maxTimeouts": 20
+      }
+    },
+    "abapGit": {
+      "url": "https://github.com/abapGit/abapGit",
+      "commit": "28ef239587e2f884bd966ed7ad3e537cef3fc131",
+      "libs": ["open-abap-bal", "open-abap-gui", "open-abap-seo", "express-icf-shim", "abapGit-web-classic"],
+      "mutate": ["src/**"],
+      "abap": {
+        "sourceDirs": ["src", "test/src"],
+        "dependencyDirs": ["deps"],
+        "transpileConfig": "test/abap_transpile.json",
+        "skipCritical": true
+      },
+      "run": [
+        "src/**/zcl_abapgit_ajson.clas.*",
+        "src/**/zcl_abapgit_convert_language.clas.*",
+        "src/**/zcl_abapgit_diff3.clas.*",
+        "src/**/zcl_abapgit_git_pack.clas.*",
+        "src/**/zcl_abapgit_html.clas.*"
+      ],
+      "expect": {
+        "tests": 1072,
+        "minMutants": 50000,
+        "minMutantsRun": 4000,
+        "minScore": 60,
+        "maxTimeouts": 80,
+        "maxRuntimeErrors": 5
+      }
+    }
+  }
+}

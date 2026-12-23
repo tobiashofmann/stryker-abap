@@ -1,0 +1,75 @@
+name: Pages
+
+# Builds the VitePress site from docs/ and the quality reports of stryker-abap itself (code coverage of the unit
+# tests, Allure report of unit and end-to-end tests, SBOM with license overview), and deploys both to GitHub Pages:
+# the site at the root, the reports under /reports/ (docs/quality-reports.md links them).
+# Needs Settings → Pages → Source: GitHub Actions. Actions are pinned to commit SHAs.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - run: npm ci
+      - run: npm run build
+      - run: npm run docs:build
+
+      # Failing tests do not stop the deployment: the Allure report shows them (CI blocks the merge anyway).
+      - run: npm run reports:tests
+        continue-on-error: true
+      - run: npm run reports:e2e
+        continue-on-error: true
+
+      # Allure's trend charts need the history of the previous reports: the last deployment published it.
+      # Missing on the first deployment, then the history starts with this run.
+      - name: Previous Allure history
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          mkdir -p site-reports
+          curl -fsSL "$BASE_URL/reports/allure-history.jsonl" -o site-reports/allure-history.jsonl \
+            || echo "No Allure history yet, starting a new one"
+      - run: npm run reports:allure
+      - run: npm run reports:sbom
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -r docs/.vitepress/dist/. _site/
+          cp -r site-reports _site/reports
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

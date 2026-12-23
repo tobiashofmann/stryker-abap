@@ -1,0 +1,16 @@
+{
+  "$schema": "../../packages/engine/schemas/stryker-abap-rules.schema.json",
+  "rules": [
+    {
+      "name": "CustomLoggerRemoval",
+      "description": "Aufrufe des Loggers entfernen",
+      "match": { "statement": "Call", "pattern": "zcl_logger=>*" },
+      "action": { "type": "remove" }
+    },
+    {
+      "name": "CustomCurrencySwap",
+      "match": { "expression": "Constant", "pattern": "'EUR'" },
+      "action": { "type": "replace", "with": "'USD'" }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "@abap/stryker-abap-lib",
+  "version": "0.1.0",
+  "description": "ABAP runtime class ZCL_STRYKER_ABAP (switch points) for stryker-abap, in abapGit format",
+  "keywords": [
+    "abap",
+    "mutation-testing",
+    "stryker",
+    "off-stack ABAP",
+    "abap-unit",
+    "abapgit"
+  ],
+  "author": {
+    "name": "Tobias Hofmann",
+    "url": "https://www.itsfullofstars.de"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tobiashofmann/stryker-abap.git",
+    "directory": "packages/abap-lib"
+  },
+  "homepage": "https://github.com/tobiashofmann/stryker-abap#readme",
+  "bugs": {
+    "url": "https://github.com/tobiashofmann/stryker-abap/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "abap",
+    ".abapgit.xml",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "devDependencies": {
+    "@abap/stryker-engine": "0.1.0"
+  }
+}

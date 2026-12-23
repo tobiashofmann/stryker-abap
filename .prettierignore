@@ -1,0 +1,13 @@
+dist/
+coverage/
+reports/
+.stryker-tmp/
+fixtures/
+docs/
+.changeset/*.md
+package-lock.json
+*.abap
+*.xml
+site-reports/
+allure-results/
+_site/

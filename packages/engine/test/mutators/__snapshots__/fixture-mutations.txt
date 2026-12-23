@@ -1,0 +1,914 @@
+src/zcl_mutation_targets.clas.abap:319:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_a + iv_b. -> 
+src/zcl_mutation_targets.clas.abap:319:22 [statement] ArithmeticOperator.AdditionNegation: + -> -
+src/zcl_mutation_targets.clas.abap:323:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_a - iv_b. -> 
+src/zcl_mutation_targets.clas.abap:323:22 [statement] ArithmeticOperator.SubtractionNegation: - -> +
+src/zcl_mutation_targets.clas.abap:327:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_a * iv_b. -> 
+src/zcl_mutation_targets.clas.abap:327:22 [statement] ArithmeticOperator.MultiplicationNegation: * -> /
+src/zcl_mutation_targets.clas.abap:331:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_a / iv_b. -> 
+src/zcl_mutation_targets.clas.abap:331:22 [statement] ArithmeticOperator.DivisionNegation: / -> *
+src/zcl_mutation_targets.clas.abap:335:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_a MOD iv_b. -> 
+src/zcl_mutation_targets.clas.abap:335:22 [statement] AbapIntegerArithmetic.ModToDiv: MOD -> DIV
+src/zcl_mutation_targets.clas.abap:335:22 [statement] ArithmeticOperator.RemainderToMultiplication: MOD -> *
+src/zcl_mutation_targets.clas.abap:339:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_a DIV iv_b. -> 
+src/zcl_mutation_targets.clas.abap:339:22 [statement] AbapIntegerArithmetic.DivToDivision: DIV -> /
+src/zcl_mutation_targets.clas.abap:339:22 [statement] AbapIntegerArithmetic.DivToMod: DIV -> MOD
+src/zcl_mutation_targets.clas.abap:343:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_a ** iv_b. -> 
+src/zcl_mutation_targets.clas.abap:343:22 [statement] AbapIntegerArithmetic.PowerToMultiplication: ** -> *
+src/zcl_mutation_targets.clas.abap:350:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_start. -> 
+src/zcl_mutation_targets.clas.abap:350:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_start. rv_result += iv_value. -> 
+src/zcl_mutation_targets.clas.abap:351:15 [statement] AssignmentOperator.AdditionAssignmentNegation: += -> -=
+src/zcl_mutation_targets.clas.abap:355:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_start. -> 
+src/zcl_mutation_targets.clas.abap:355:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_start. rv_result -= iv_value. -> 
+src/zcl_mutation_targets.clas.abap:356:15 [statement] AssignmentOperator.SubtractionAssignmentNegation: -= -> +=
+src/zcl_mutation_targets.clas.abap:360:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_start. -> 
+src/zcl_mutation_targets.clas.abap:360:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_start. rv_result *= iv_value. -> 
+src/zcl_mutation_targets.clas.abap:361:15 [statement] AssignmentOperator.MultiplicationAssignmentNegation: *= -> /=
+src/zcl_mutation_targets.clas.abap:365:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_start. -> 
+src/zcl_mutation_targets.clas.abap:365:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_start. rv_result /= iv_value. -> 
+src/zcl_mutation_targets.clas.abap:366:15 [statement] AssignmentOperator.DivisionAssignmentNegation: /= -> *=
+src/zcl_mutation_targets.clas.abap:370:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_start. -> 
+src/zcl_mutation_targets.clas.abap:370:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_start. ADD iv_value TO rv_result. -> 
+src/zcl_mutation_targets.clas.abap:371:5 [statement] AssignmentOperator.AddToSubtract: ADD iv_value TO -> SUBTRACT iv_value FROM
+src/zcl_mutation_targets.clas.abap:375:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_start. -> 
+src/zcl_mutation_targets.clas.abap:375:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_start. SUBTRACT iv_value FROM rv_result. -> 
+src/zcl_mutation_targets.clas.abap:376:5 [statement] AssignmentOperator.SubtractToAdd: SUBTRACT iv_value FROM -> ADD iv_value TO
+src/zcl_mutation_targets.clas.abap:380:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_start. -> 
+src/zcl_mutation_targets.clas.abap:380:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_start. MULTIPLY rv_result BY iv_value. -> 
+src/zcl_mutation_targets.clas.abap:381:5 [statement] AssignmentOperator.MultiplyToDivide: MULTIPLY -> DIVIDE
+src/zcl_mutation_targets.clas.abap:385:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_start. -> 
+src/zcl_mutation_targets.clas.abap:385:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_start. DIVIDE rv_result BY iv_value. -> 
+src/zcl_mutation_targets.clas.abap:386:5 [statement] AssignmentOperator.DivideToMultiply: DIVIDE -> MULTIPLY
+src/zcl_mutation_targets.clas.abap:393:5 [block] BlockStatement.MethodBodyRemoval: rv_result = - iv_value. -> 
+src/zcl_mutation_targets.clas.abap:393:17 [statement] UnaryOperator.MinusRemoval: - -> 
+src/zcl_mutation_targets.clas.abap:397:5 [block] BlockStatement.MethodBodyRemoval: IF iv_value > 0. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:397:8 [block] ConditionalExpression.IfConditionToFalse: iv_value > 0 -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:397:8 [block] ConditionalExpression.IfConditionToTrue: iv_value > 0 -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:397:17 [block] EqualityOperator.GreaterThanBoundary: > -> >=
+src/zcl_mutation_targets.clas.abap:397:17 [block] EqualityOperator.GreaterThanNegation: > -> <=
+src/zcl_mutation_targets.clas.abap:397:19 [block] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:398:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:398:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:403:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_net * 19 / 100. -> 
+src/zcl_mutation_targets.clas.abap:403:24 [statement] ArithmeticOperator.MultiplicationNegation: * -> /
+src/zcl_mutation_targets.clas.abap:403:26 [statement] AbapNumericLiteral.NumberDecrement: 19 -> 18
+src/zcl_mutation_targets.clas.abap:403:26 [statement] AbapNumericLiteral.NumberIncrement: 19 -> 20
+src/zcl_mutation_targets.clas.abap:403:29 [statement] ArithmeticOperator.DivisionNegation: / -> *
+src/zcl_mutation_targets.clas.abap:403:31 [statement] AbapNumericLiteral.NumberDecrement: 100 -> 99
+src/zcl_mutation_targets.clas.abap:403:31 [statement] AbapNumericLiteral.NumberIncrement: 100 -> 101
+src/zcl_mutation_targets.clas.abap:407:5 [block] BlockStatement.MethodBodyRemoval: rv_result = ceil( iv_value ). -> 
+src/zcl_mutation_targets.clas.abap:407:17 [statement] AbapRounding.CeilToFloor: ceil -> floor
+src/zcl_mutation_targets.clas.abap:411:5 [block] BlockStatement.MethodBodyRemoval: rv_result = floor( iv_value ). -> 
+src/zcl_mutation_targets.clas.abap:411:17 [statement] AbapRounding.FloorToCeil: floor -> ceil
+src/zcl_mutation_targets.clas.abap:415:5 [block] BlockStatement.MethodBodyRemoval: rv_result = round( val = iv_value dec = 0 mode = cl_abap_math=>round_half_up ). -> 
+src/zcl_mutation_targets.clas.abap:415:17 [statement] AbapRounding.RoundToTrunc: round( val = iv_value dec = 0 mode = cl_abap_math=>round_half_up ) -> trunc( iv_value )
+src/zcl_mutation_targets.clas.abap:415:45 [statement] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:415:54 [statement] AbapRounding.RoundingModeChange: cl_abap_math=>round_half_up -> cl_abap_math=>round_half_down
+src/zcl_mutation_targets.clas.abap:422:5 [block] BlockStatement.MethodBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:422:17 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:426:5 [block] BlockStatement.MethodBodyRemoval: rv_result = abap_false. -> 
+src/zcl_mutation_targets.clas.abap:426:17 [statement] BooleanLiteral.FalseNegation: abap_false -> abap_true
+src/zcl_mutation_targets.clas.abap:430:5 [block] BlockStatement.MethodBodyRemoval: rv_result = 'X'. -> 
+src/zcl_mutation_targets.clas.abap:430:17 [statement] BooleanLiteral.CharTrueNegation: 'X' -> ' '
+src/zcl_mutation_targets.clas.abap:434:5 [block] BlockStatement.MethodBodyRemoval: rv_result = ' '. -> 
+src/zcl_mutation_targets.clas.abap:434:17 [statement] BooleanLiteral.CharFalseNegation: ' ' -> 'X'
+src/zcl_mutation_targets.clas.abap:438:5 [block] BlockStatement.MethodBodyRemoval: IF NOT ( iv_a = iv_b ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:438:8 [block] BooleanLiteral.NotRemoval: NOT -> 
+src/zcl_mutation_targets.clas.abap:438:8 [block] ConditionalExpression.IfConditionToFalse: NOT ( iv_a = iv_b ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:438:8 [block] ConditionalExpression.IfConditionToTrue: NOT ( iv_a = iv_b ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:438:19 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:439:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:439:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:444:5 [block] BlockStatement.MethodBodyRemoval: rv_result = xsdbool( iv_a > iv_b ). -> 
+src/zcl_mutation_targets.clas.abap:444:31 [statement] EqualityOperator.GreaterThanBoundary: > -> >=
+src/zcl_mutation_targets.clas.abap:444:31 [statement] EqualityOperator.GreaterThanNegation: > -> <=
+src/zcl_mutation_targets.clas.abap:448:5 [block] BlockStatement.MethodBodyRemoval: rv_result = boolc( iv_a > iv_b ). -> 
+src/zcl_mutation_targets.clas.abap:448:29 [statement] EqualityOperator.GreaterThanBoundary: > -> >=
+src/zcl_mutation_targets.clas.abap:448:29 [statement] EqualityOperator.GreaterThanNegation: > -> <=
+src/zcl_mutation_targets.clas.abap:455:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a < iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:455:8 [block] ConditionalExpression.IfConditionToFalse: iv_a < iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:455:8 [block] ConditionalExpression.IfConditionToTrue: iv_a < iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:455:13 [block] EqualityOperator.LessThanBoundary: < -> <=
+src/zcl_mutation_targets.clas.abap:455:13 [block] EqualityOperator.LessThanNegation: < -> >=
+src/zcl_mutation_targets.clas.abap:456:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:456:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:461:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a <= iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:461:8 [block] ConditionalExpression.IfConditionToFalse: iv_a <= iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:461:8 [block] ConditionalExpression.IfConditionToTrue: iv_a <= iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:461:13 [block] EqualityOperator.LessThanEqualBoundary: <= -> <
+src/zcl_mutation_targets.clas.abap:461:13 [block] EqualityOperator.LessThanEqualNegation: <= -> >
+src/zcl_mutation_targets.clas.abap:462:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:462:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:467:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a > iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:467:8 [block] ConditionalExpression.IfConditionToFalse: iv_a > iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:467:8 [block] ConditionalExpression.IfConditionToTrue: iv_a > iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:467:13 [block] EqualityOperator.GreaterThanBoundary: > -> >=
+src/zcl_mutation_targets.clas.abap:467:13 [block] EqualityOperator.GreaterThanNegation: > -> <=
+src/zcl_mutation_targets.clas.abap:468:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:468:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:473:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a >= iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:473:8 [block] ConditionalExpression.IfConditionToFalse: iv_a >= iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:473:8 [block] ConditionalExpression.IfConditionToTrue: iv_a >= iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:473:13 [block] EqualityOperator.GreaterThanEqualBoundary: >= -> >
+src/zcl_mutation_targets.clas.abap:473:13 [block] EqualityOperator.GreaterThanEqualNegation: >= -> <
+src/zcl_mutation_targets.clas.abap:474:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:474:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:479:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a = iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:479:8 [block] ConditionalExpression.IfConditionToFalse: iv_a = iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:479:8 [block] ConditionalExpression.IfConditionToTrue: iv_a = iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:479:13 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:480:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:480:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:485:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a <> iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:485:8 [block] ConditionalExpression.IfConditionToFalse: iv_a <> iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:485:8 [block] ConditionalExpression.IfConditionToTrue: iv_a <> iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:485:13 [block] EqualityOperator.InequalityNegation: <> -> =
+src/zcl_mutation_targets.clas.abap:486:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:486:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:491:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a LT iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:491:8 [block] ConditionalExpression.IfConditionToFalse: iv_a LT iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:491:8 [block] ConditionalExpression.IfConditionToTrue: iv_a LT iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:491:13 [block] EqualityOperator.LessThanBoundary: LT -> LE
+src/zcl_mutation_targets.clas.abap:491:13 [block] EqualityOperator.LessThanNegation: LT -> GE
+src/zcl_mutation_targets.clas.abap:492:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:492:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:497:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a LE iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:497:8 [block] ConditionalExpression.IfConditionToFalse: iv_a LE iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:497:8 [block] ConditionalExpression.IfConditionToTrue: iv_a LE iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:497:13 [block] EqualityOperator.LessThanEqualBoundary: LE -> LT
+src/zcl_mutation_targets.clas.abap:497:13 [block] EqualityOperator.LessThanEqualNegation: LE -> GT
+src/zcl_mutation_targets.clas.abap:498:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:498:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:503:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a GT iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:503:8 [block] ConditionalExpression.IfConditionToFalse: iv_a GT iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:503:8 [block] ConditionalExpression.IfConditionToTrue: iv_a GT iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:503:13 [block] EqualityOperator.GreaterThanBoundary: GT -> GE
+src/zcl_mutation_targets.clas.abap:503:13 [block] EqualityOperator.GreaterThanNegation: GT -> LE
+src/zcl_mutation_targets.clas.abap:504:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:504:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:509:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a GE iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:509:8 [block] ConditionalExpression.IfConditionToFalse: iv_a GE iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:509:8 [block] ConditionalExpression.IfConditionToTrue: iv_a GE iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:509:13 [block] EqualityOperator.GreaterThanEqualBoundary: GE -> GT
+src/zcl_mutation_targets.clas.abap:509:13 [block] EqualityOperator.GreaterThanEqualNegation: GE -> LT
+src/zcl_mutation_targets.clas.abap:510:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:510:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:515:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a EQ iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:515:8 [block] ConditionalExpression.IfConditionToFalse: iv_a EQ iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:515:8 [block] ConditionalExpression.IfConditionToTrue: iv_a EQ iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:515:13 [block] EqualityOperator.EqualityNegation: EQ -> NE
+src/zcl_mutation_targets.clas.abap:516:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:516:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:521:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a NE iv_b. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:521:8 [block] ConditionalExpression.IfConditionToFalse: iv_a NE iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:521:8 [block] ConditionalExpression.IfConditionToTrue: iv_a NE iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:521:13 [block] EqualityOperator.InequalityNegation: NE -> EQ
+src/zcl_mutation_targets.clas.abap:522:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:522:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:530:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a = abap_true AND iv_b = abap_true. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:530:8 [block] ConditionalExpression.IfConditionToFalse: iv_a = abap_true AND iv_b = abap_true -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:530:8 [block] ConditionalExpression.IfConditionToTrue: iv_a = abap_true AND iv_b = abap_true -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:530:13 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:530:15 [block] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:530:25 [block] LogicalOperator.AndNegation: AND -> OR
+src/zcl_mutation_targets.clas.abap:530:34 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:530:36 [block] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:531:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:531:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:536:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a = abap_true OR iv_b = abap_true. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:536:8 [block] ConditionalExpression.IfConditionToFalse: iv_a = abap_true OR iv_b = abap_true -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:536:8 [block] ConditionalExpression.IfConditionToTrue: iv_a = abap_true OR iv_b = abap_true -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:536:13 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:536:15 [block] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:536:25 [block] LogicalOperator.OrNegation: OR -> AND
+src/zcl_mutation_targets.clas.abap:536:33 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:536:35 [block] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:537:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:537:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:542:5 [block] BlockStatement.MethodBodyRemoval: IF ( iv_a = abap_true ) EQUIV ( iv_b = abap_true ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:542:8 [block] ConditionalExpression.IfConditionToFalse: ( iv_a = abap_true ) EQUIV ( iv_b = abap_true ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:542:8 [block] ConditionalExpression.IfConditionToTrue: ( iv_a = abap_true ) EQUIV ( iv_b = abap_true ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:542:15 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:542:17 [block] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:542:29 [block] AbapEquiv.EquivToAnd: EQUIV -> AND
+src/zcl_mutation_targets.clas.abap:542:29 [block] AbapEquiv.EquivToOr: EQUIV -> OR
+src/zcl_mutation_targets.clas.abap:542:42 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:542:44 [block] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:543:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:543:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:551:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_value * 2. -> 
+src/zcl_mutation_targets.clas.abap:551:26 [statement] ArithmeticOperator.MultiplicationNegation: * -> /
+src/zcl_mutation_targets.clas.abap:551:28 [statement] AbapNumericLiteral.NumberDecrement: 2 -> 1
+src/zcl_mutation_targets.clas.abap:551:28 [statement] AbapNumericLiteral.NumberIncrement: 2 -> 3
+src/zcl_mutation_targets.clas.abap:555:5 [block] BlockStatement.MethodBodyRemoval: IF iv_flag = abap_true. rv_result = 1. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:555:8 [block] ConditionalExpression.IfConditionToFalse: iv_flag = abap_true -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:555:8 [block] ConditionalExpression.IfConditionToTrue: iv_flag = abap_true -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:555:16 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:555:18 [block] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:556:7 [block] BlockStatement.IfBodyRemoval: rv_result = 1. -> 
+src/zcl_mutation_targets.clas.abap:556:19 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:556:19 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:561:5 [block] BlockStatement.MethodBodyRemoval: LOOP AT it_values INTO DATA(lv_value). rv_result += lv_value. ENDLOOP. -> 
+src/zcl_mutation_targets.clas.abap:562:7 [block] BlockStatement.LoopBodyRemoval: rv_result += lv_value. -> 
+src/zcl_mutation_targets.clas.abap:562:17 [statement] AssignmentOperator.AdditionAssignmentNegation: += -> -=
+src/zcl_mutation_targets.clas.abap:567:5 [block] BlockStatement.MethodBodyRemoval: DO 3 TIMES. rv_result += iv_step. ENDDO. -> 
+src/zcl_mutation_targets.clas.abap:567:8 [block] AbapNumericLiteral.NumberDecrement: 3 -> 2
+src/zcl_mutation_targets.clas.abap:567:8 [block] AbapNumericLiteral.NumberIncrement: 3 -> 4
+src/zcl_mutation_targets.clas.abap:568:7 [block] BlockStatement.DoBodyRemoval: rv_result += iv_step. -> 
+src/zcl_mutation_targets.clas.abap:568:17 [statement] AssignmentOperator.AdditionAssignmentNegation: += -> -=
+src/zcl_mutation_targets.clas.abap:573:5 [block] BlockStatement.MethodBodyRemoval: DATA(lv_index) = 0. WHILE lv_index < lines( it_values ). lv_index += 1. rv_result += it_values[ lv_index ]. ENDWHILE. -> 
+src/zcl_mutation_targets.clas.abap:573:22 [statement] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:574:11 [block] ConditionalExpression.WhileConditionToFalse: lv_index < lines( it_values ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:574:11 [block] ConditionalExpression.WhileConditionToTrue: lv_index < lines( it_values ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:574:20 [block] EqualityOperator.LessThanBoundary: < -> <=
+src/zcl_mutation_targets.clas.abap:574:20 [block] EqualityOperator.LessThanNegation: < -> >=
+src/zcl_mutation_targets.clas.abap:574:22 [block] AbapItabRead.LinesToZero: lines( it_values ) -> 0
+src/zcl_mutation_targets.clas.abap:575:7 [block] BlockStatement.WhileBodyRemoval: lv_index += 1. rv_result += it_values[ lv_index ]. -> 
+src/zcl_mutation_targets.clas.abap:575:16 [statement] AssignmentOperator.AdditionAssignmentNegation: += -> -=
+src/zcl_mutation_targets.clas.abap:575:19 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:575:19 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:576:17 [statement] AssignmentOperator.AdditionAssignmentNegation: += -> -=
+src/zcl_mutation_targets.clas.abap:584:5 [block] BlockStatement.MethodBodyRemoval: IF iv_a > iv_b. rv_result = 1. ELSE. rv_result = 2. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:584:8 [block] ConditionalExpression.IfConditionToFalse: iv_a > iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:584:8 [block] ConditionalExpression.IfConditionToTrue: iv_a > iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:584:13 [block] EqualityOperator.GreaterThanBoundary: > -> >=
+src/zcl_mutation_targets.clas.abap:584:13 [block] EqualityOperator.GreaterThanNegation: > -> <=
+src/zcl_mutation_targets.clas.abap:585:7 [block] BlockStatement.IfBodyRemoval: rv_result = 1. -> 
+src/zcl_mutation_targets.clas.abap:585:19 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:585:19 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:587:7 [block] BlockStatement.ElseBodyRemoval: rv_result = 2. -> 
+src/zcl_mutation_targets.clas.abap:587:19 [statement] AbapNumericLiteral.NumberDecrement: 2 -> 1
+src/zcl_mutation_targets.clas.abap:587:19 [statement] AbapNumericLiteral.NumberIncrement: 2 -> 3
+src/zcl_mutation_targets.clas.abap:592:5 [block] BlockStatement.MethodBodyRemoval: IF iv_value < 0. rv_result = -1. ELSEIF iv_value > 0. rv_result = 1. ELSE. rv_result = 0. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:592:8 [block] ConditionalExpression.IfConditionToFalse: iv_value < 0 -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:592:8 [block] ConditionalExpression.IfConditionToTrue: iv_value < 0 -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:592:17 [block] EqualityOperator.LessThanBoundary: < -> <=
+src/zcl_mutation_targets.clas.abap:592:17 [block] EqualityOperator.LessThanNegation: < -> >=
+src/zcl_mutation_targets.clas.abap:592:19 [block] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:593:7 [block] BlockStatement.IfBodyRemoval: rv_result = -1. -> 
+src/zcl_mutation_targets.clas.abap:593:19 [statement] AbapNumericLiteral.NumberDecrement: -1 -> -2
+src/zcl_mutation_targets.clas.abap:593:19 [statement] AbapNumericLiteral.NumberIncrement: -1 -> 0
+src/zcl_mutation_targets.clas.abap:594:12 [block] ConditionalExpression.ElseIfConditionToFalse: iv_value > 0 -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:594:12 [block] ConditionalExpression.ElseIfConditionToTrue: iv_value > 0 -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:594:21 [block] EqualityOperator.GreaterThanBoundary: > -> >=
+src/zcl_mutation_targets.clas.abap:594:21 [block] EqualityOperator.GreaterThanNegation: > -> <=
+src/zcl_mutation_targets.clas.abap:594:23 [block] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:595:7 [block] BlockStatement.ElseIfBodyRemoval: rv_result = 1. -> 
+src/zcl_mutation_targets.clas.abap:595:19 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:595:19 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:597:7 [block] BlockStatement.ElseBodyRemoval: rv_result = 0. -> 
+src/zcl_mutation_targets.clas.abap:597:19 [statement] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:602:5 [block] BlockStatement.MethodBodyRemoval: DATA(lv_counter) = 0. WHILE lv_counter < iv_limit. lv_counter += 1. ENDWHILE. rv_result = lv_counter. -> 
+src/zcl_mutation_targets.clas.abap:602:24 [statement] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:603:11 [block] ConditionalExpression.WhileConditionToFalse: lv_counter < iv_limit -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:603:11 [block] ConditionalExpression.WhileConditionToTrue: lv_counter < iv_limit -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:603:22 [block] EqualityOperator.LessThanBoundary: < -> <=
+src/zcl_mutation_targets.clas.abap:603:22 [block] EqualityOperator.LessThanNegation: < -> >=
+src/zcl_mutation_targets.clas.abap:604:7 [block] BlockStatement.WhileBodyRemoval: lv_counter += 1. -> 
+src/zcl_mutation_targets.clas.abap:604:18 [statement] AssignmentOperator.AdditionAssignmentNegation: += -> -=
+src/zcl_mutation_targets.clas.abap:604:21 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:604:21 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:606:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = lv_counter. -> 
+src/zcl_mutation_targets.clas.abap:610:5 [block] BlockStatement.MethodBodyRemoval: rv_result = COND #( WHEN iv_a > iv_b THEN 1 ELSE 2 ). -> 
+src/zcl_mutation_targets.clas.abap:610:30 [statement] ConditionalExpression.WhenConditionToFalse: iv_a > iv_b -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:610:30 [statement] ConditionalExpression.WhenConditionToTrue: iv_a > iv_b -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:610:35 [statement] EqualityOperator.GreaterThanBoundary: > -> >=
+src/zcl_mutation_targets.clas.abap:610:35 [statement] EqualityOperator.GreaterThanNegation: > -> <=
+src/zcl_mutation_targets.clas.abap:610:47 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:610:47 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:610:49 [statement] AbapCaseSwitch.ElseValueRemoval: ELSE 2 -> 
+src/zcl_mutation_targets.clas.abap:610:54 [statement] AbapNumericLiteral.NumberDecrement: 2 -> 1
+src/zcl_mutation_targets.clas.abap:610:54 [statement] AbapNumericLiteral.NumberIncrement: 2 -> 3
+src/zcl_mutation_targets.clas.abap:614:5 [block] BlockStatement.MethodBodyRemoval: LOOP AT it_items INTO DATA(ls_item) WHERE category = iv_category. rv_result += ls_item-value. ENDLOOP. -> 
+src/zcl_mutation_targets.clas.abap:614:41 [block] ConditionalExpression.LoopWhereConditionToTrue: WHERE category = iv_category -> 
+src/zcl_mutation_targets.clas.abap:614:47 [block] ConditionalExpression.LoopWhereConditionToFalse: category = iv_category -> category IS INITIAL AND category IS NOT INITIAL
+src/zcl_mutation_targets.clas.abap:614:56 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:615:7 [block] BlockStatement.LoopBodyRemoval: rv_result += ls_item-value. -> 
+src/zcl_mutation_targets.clas.abap:615:17 [statement] AssignmentOperator.AdditionAssignmentNegation: += -> -=
+src/zcl_mutation_targets.clas.abap:623:5 [block] BlockStatement.MethodBodyRemoval: LOOP AT it_values INTO DATA(lv_value). IF lv_value > iv_limit. EXIT. ENDIF. rv_result += lv_value. ENDLOOP. -> 
+src/zcl_mutation_targets.clas.abap:624:7 [block] BlockStatement.LoopBodyRemoval: IF lv_value > iv_limit. EXIT. ENDIF. rv_result += lv_value. -> 
+src/zcl_mutation_targets.clas.abap:624:10 [block] ConditionalExpression.IfConditionToFalse: lv_value > iv_limit -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:624:10 [block] ConditionalExpression.IfConditionToTrue: lv_value > iv_limit -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:624:19 [block] EqualityOperator.GreaterThanBoundary: > -> >=
+src/zcl_mutation_targets.clas.abap:624:19 [block] EqualityOperator.GreaterThanNegation: > -> <=
+src/zcl_mutation_targets.clas.abap:625:9 [statement] AbapFlowControl.ExitToContinue: EXIT -> CONTINUE
+src/zcl_mutation_targets.clas.abap:625:9 [block] BlockStatement.IfBodyRemoval: EXIT. -> 
+src/zcl_mutation_targets.clas.abap:627:17 [statement] AssignmentOperator.AdditionAssignmentNegation: += -> -=
+src/zcl_mutation_targets.clas.abap:632:5 [block] BlockStatement.MethodBodyRemoval: LOOP AT it_values INTO DATA(lv_value). IF lv_value > iv_limit. CONTINUE. ENDIF. rv_result += lv_value. ENDLOOP. -> 
+src/zcl_mutation_targets.clas.abap:633:7 [block] BlockStatement.LoopBodyRemoval: IF lv_value > iv_limit. CONTINUE. ENDIF. rv_result += lv_value. -> 
+src/zcl_mutation_targets.clas.abap:633:10 [block] ConditionalExpression.IfConditionToFalse: lv_value > iv_limit -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:633:10 [block] ConditionalExpression.IfConditionToTrue: lv_value > iv_limit -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:633:19 [block] EqualityOperator.GreaterThanBoundary: > -> >=
+src/zcl_mutation_targets.clas.abap:633:19 [block] EqualityOperator.GreaterThanNegation: > -> <=
+src/zcl_mutation_targets.clas.abap:634:9 [statement] AbapFlowControl.ContinueToExit: CONTINUE -> EXIT
+src/zcl_mutation_targets.clas.abap:634:9 [block] BlockStatement.IfBodyRemoval: CONTINUE. -> 
+src/zcl_mutation_targets.clas.abap:636:17 [statement] AssignmentOperator.AdditionAssignmentNegation: += -> -=
+src/zcl_mutation_targets.clas.abap:641:5 [block] BlockStatement.MethodBodyRemoval: CHECK iv_value > 0. rv_result = iv_value * 2. -> 
+src/zcl_mutation_targets.clas.abap:641:11 [statement] ConditionalExpression.CheckConditionToFalse: iv_value > 0 -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:641:11 [statement] ConditionalExpression.CheckConditionToTrue: iv_value > 0 -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:641:20 [statement] EqualityOperator.GreaterThanBoundary: > -> >=
+src/zcl_mutation_targets.clas.abap:641:20 [statement] EqualityOperator.GreaterThanNegation: > -> <=
+src/zcl_mutation_targets.clas.abap:641:22 [statement] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:642:26 [statement] ArithmeticOperator.MultiplicationNegation: * -> /
+src/zcl_mutation_targets.clas.abap:642:28 [statement] AbapNumericLiteral.NumberDecrement: 2 -> 1
+src/zcl_mutation_targets.clas.abap:642:28 [statement] AbapNumericLiteral.NumberIncrement: 2 -> 3
+src/zcl_mutation_targets.clas.abap:646:5 [block] BlockStatement.MethodBodyRemoval: IF iv_value < 0. rv_result = 0. RETURN. ENDIF. rv_result = iv_value * 2. -> 
+src/zcl_mutation_targets.clas.abap:646:8 [block] ConditionalExpression.IfConditionToFalse: iv_value < 0 -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:646:8 [block] ConditionalExpression.IfConditionToTrue: iv_value < 0 -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:646:17 [block] EqualityOperator.LessThanBoundary: < -> <=
+src/zcl_mutation_targets.clas.abap:646:17 [block] EqualityOperator.LessThanNegation: < -> >=
+src/zcl_mutation_targets.clas.abap:646:19 [block] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:647:7 [block] BlockStatement.IfBodyRemoval: rv_result = 0. RETURN. -> 
+src/zcl_mutation_targets.clas.abap:647:19 [statement] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:648:7 [statement] AbapFlowControl.ReturnRemoval: RETURN. -> 
+src/zcl_mutation_targets.clas.abap:650:26 [statement] ArithmeticOperator.MultiplicationNegation: * -> /
+src/zcl_mutation_targets.clas.abap:650:28 [statement] AbapNumericLiteral.NumberDecrement: 2 -> 1
+src/zcl_mutation_targets.clas.abap:650:28 [statement] AbapNumericLiteral.NumberIncrement: 2 -> 3
+src/zcl_mutation_targets.clas.abap:654:5 [block] BlockStatement.MethodBodyRemoval: DO iv_times TIMES. rv_result += 1. ENDDO. -> 
+src/zcl_mutation_targets.clas.abap:654:8 [block] AbapLoopBoundary.DoTimesDecrement: iv_times -> iv_times - 1
+src/zcl_mutation_targets.clas.abap:654:8 [block] AbapLoopBoundary.DoTimesIncrement: iv_times -> iv_times + 1
+src/zcl_mutation_targets.clas.abap:655:7 [block] BlockStatement.DoBodyRemoval: rv_result += 1. -> 
+src/zcl_mutation_targets.clas.abap:655:17 [statement] AssignmentOperator.AdditionAssignmentNegation: += -> -=
+src/zcl_mutation_targets.clas.abap:655:20 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:655:20 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:660:5 [block] BlockStatement.MethodBodyRemoval: LOOP AT it_values INTO DATA(lv_value) FROM iv_from TO iv_to. rv_result += lv_value. ENDLOOP. -> 
+src/zcl_mutation_targets.clas.abap:660:48 [block] AbapLoopBoundary.FromDecrement: iv_from -> iv_from - 1
+src/zcl_mutation_targets.clas.abap:660:48 [block] AbapLoopBoundary.FromIncrement: iv_from -> iv_from + 1
+src/zcl_mutation_targets.clas.abap:660:59 [block] AbapLoopBoundary.ToDecrement: iv_to -> iv_to - 1
+src/zcl_mutation_targets.clas.abap:660:59 [block] AbapLoopBoundary.ToIncrement: iv_to -> iv_to + 1
+src/zcl_mutation_targets.clas.abap:661:7 [block] BlockStatement.LoopBodyRemoval: rv_result += lv_value. -> 
+src/zcl_mutation_targets.clas.abap:661:17 [statement] AssignmentOperator.AdditionAssignmentNegation: += -> -=
+src/zcl_mutation_targets.clas.abap:666:5 [block] BlockStatement.MethodBodyRemoval: CASE iv_code. WHEN 'A'. rv_result = 1. WHEN 'B'. rv_result = 2. WHEN OTHERS. rv_result = 99. ENDCASE. -> 
+src/zcl_mutation_targets.clas.abap:667:7 [block] AbapCaseSwitch.CaseWhenRemoval: WHEN 'A'. rv_result = 1. -> 
+src/zcl_mutation_targets.clas.abap:667:12 [block] StringLiteral.FilledStringToEmpty: 'A' -> ''
+src/zcl_mutation_targets.clas.abap:668:9 [block] BlockStatement.WhenBodyRemoval: rv_result = 1. -> 
+src/zcl_mutation_targets.clas.abap:668:21 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:668:21 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:669:7 [block] AbapCaseSwitch.CaseWhenRemoval: WHEN 'B'. rv_result = 2. -> 
+src/zcl_mutation_targets.clas.abap:669:12 [block] StringLiteral.FilledStringToEmpty: 'B' -> ''
+src/zcl_mutation_targets.clas.abap:670:9 [block] BlockStatement.WhenBodyRemoval: rv_result = 2. -> 
+src/zcl_mutation_targets.clas.abap:670:21 [statement] AbapNumericLiteral.NumberDecrement: 2 -> 1
+src/zcl_mutation_targets.clas.abap:670:21 [statement] AbapNumericLiteral.NumberIncrement: 2 -> 3
+src/zcl_mutation_targets.clas.abap:672:9 [block] BlockStatement.WhenOthersBodyRemoval: rv_result = 99. -> 
+src/zcl_mutation_targets.clas.abap:672:21 [statement] AbapNumericLiteral.NumberDecrement: 99 -> 98
+src/zcl_mutation_targets.clas.abap:672:21 [statement] AbapNumericLiteral.NumberIncrement: 99 -> 100
+src/zcl_mutation_targets.clas.abap:677:5 [block] BlockStatement.MethodBodyRemoval: rv_result = SWITCH #( iv_code WHEN 'A' THEN 1 WHEN 'B' THEN 2 ELSE 99 ). -> 
+src/zcl_mutation_targets.clas.abap:678:27 [statement] AbapCaseSwitch.SwitchWhenRemoval: WHEN 'A' THEN 1 -> 
+src/zcl_mutation_targets.clas.abap:678:32 [statement] StringLiteral.FilledStringToEmpty: 'A' -> ''
+src/zcl_mutation_targets.clas.abap:678:41 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:678:41 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:679:27 [statement] AbapCaseSwitch.SwitchWhenRemoval: WHEN 'B' THEN 2 -> 
+src/zcl_mutation_targets.clas.abap:679:32 [statement] StringLiteral.FilledStringToEmpty: 'B' -> ''
+src/zcl_mutation_targets.clas.abap:679:41 [statement] AbapNumericLiteral.NumberDecrement: 2 -> 1
+src/zcl_mutation_targets.clas.abap:679:41 [statement] AbapNumericLiteral.NumberIncrement: 2 -> 3
+src/zcl_mutation_targets.clas.abap:680:27 [statement] AbapCaseSwitch.ElseValueRemoval: ELSE 99 -> 
+src/zcl_mutation_targets.clas.abap:680:32 [statement] AbapNumericLiteral.NumberDecrement: 99 -> 98
+src/zcl_mutation_targets.clas.abap:680:32 [statement] AbapNumericLiteral.NumberIncrement: 99 -> 100
+src/zcl_mutation_targets.clas.abap:684:5 [block] BlockStatement.MethodBodyRemoval: IF iv_value < 0. RAISE EXCEPTION TYPE cx_parameter_invalid_range. ENDIF. rv_result = iv_value. -> 
+src/zcl_mutation_targets.clas.abap:684:8 [block] ConditionalExpression.IfConditionToFalse: iv_value < 0 -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:684:8 [block] ConditionalExpression.IfConditionToTrue: iv_value < 0 -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:684:17 [block] EqualityOperator.LessThanBoundary: < -> <=
+src/zcl_mutation_targets.clas.abap:684:17 [block] EqualityOperator.LessThanNegation: < -> >=
+src/zcl_mutation_targets.clas.abap:684:19 [block] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:685:7 [block] BlockStatement.IfBodyRemoval: RAISE EXCEPTION TYPE cx_parameter_invalid_range. -> 
+src/zcl_mutation_targets.clas.abap:687:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_value. -> 
+src/zcl_mutation_targets.clas.abap:691:5 [block] BlockStatement.MethodBodyRemoval: TRY. rv_result = 100 / iv_divisor. CATCH cx_sy_zerodivide. rv_result = -1. ENDTRY. -> 
+src/zcl_mutation_targets.clas.abap:692:9 [block] BlockStatement.TryBodyRemoval: rv_result = 100 / iv_divisor. -> 
+src/zcl_mutation_targets.clas.abap:692:21 [statement] AbapNumericLiteral.NumberDecrement: 100 -> 99
+src/zcl_mutation_targets.clas.abap:692:21 [statement] AbapNumericLiteral.NumberIncrement: 100 -> 101
+src/zcl_mutation_targets.clas.abap:692:25 [statement] ArithmeticOperator.DivisionNegation: / -> *
+src/zcl_mutation_targets.clas.abap:693:13 [block] AbapException.CatchToCxRoot: cx_sy_zerodivide -> cx_root
+src/zcl_mutation_targets.clas.abap:694:9 [block] BlockStatement.CatchBodyRemoval: rv_result = -1. -> 
+src/zcl_mutation_targets.clas.abap:694:21 [statement] AbapNumericLiteral.NumberDecrement: -1 -> -2
+src/zcl_mutation_targets.clas.abap:694:21 [statement] AbapNumericLiteral.NumberIncrement: -1 -> 0
+src/zcl_mutation_targets.clas.abap:702:5 [block] BlockStatement.MethodBodyRemoval: DATA(lv_variable) = iv_value. IF lv_variable IS INITIAL. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:703:8 [block] ConditionalExpression.IfConditionToFalse: lv_variable IS INITIAL -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:703:8 [block] ConditionalExpression.IfConditionToTrue: lv_variable IS INITIAL -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:703:20 [block] AbapInitialCheck.IsInitialNegation: IS INITIAL -> IS NOT INITIAL
+src/zcl_mutation_targets.clas.abap:704:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:704:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:709:5 [block] BlockStatement.MethodBodyRemoval: DATA(lv_variable) = iv_value. IF lv_variable IS NOT INITIAL. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:710:8 [block] ConditionalExpression.IfConditionToFalse: lv_variable IS NOT INITIAL -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:710:8 [block] ConditionalExpression.IfConditionToTrue: lv_variable IS NOT INITIAL -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:710:20 [block] AbapInitialCheck.IsNotInitialNegation: IS NOT INITIAL -> IS INITIAL
+src/zcl_mutation_targets.clas.abap:711:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:711:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:716:5 [block] BlockStatement.MethodBodyRemoval: IF ir_value IS BOUND. rv_result = ir_value->*. ELSE. rv_result = -1. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:716:8 [block] ConditionalExpression.IfConditionToFalse: ir_value IS BOUND -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:716:8 [block] ConditionalExpression.IfConditionToTrue: ir_value IS BOUND -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:716:17 [block] AbapReferenceCheck.IsBoundNegation: IS BOUND -> IS NOT BOUND
+src/zcl_mutation_targets.clas.abap:717:7 [block] BlockStatement.IfBodyRemoval: rv_result = ir_value->*. -> 
+src/zcl_mutation_targets.clas.abap:719:7 [block] BlockStatement.ElseBodyRemoval: rv_result = -1. -> 
+src/zcl_mutation_targets.clas.abap:719:19 [statement] AbapNumericLiteral.NumberDecrement: -1 -> -2
+src/zcl_mutation_targets.clas.abap:719:19 [statement] AbapNumericLiteral.NumberIncrement: -1 -> 0
+src/zcl_mutation_targets.clas.abap:724:5 [block] BlockStatement.MethodBodyRemoval: IF ir_value IS NOT BOUND. rv_result = -1. ELSE. rv_result = ir_value->*. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:724:8 [block] ConditionalExpression.IfConditionToFalse: ir_value IS NOT BOUND -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:724:8 [block] ConditionalExpression.IfConditionToTrue: ir_value IS NOT BOUND -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:724:17 [block] AbapReferenceCheck.IsNotBoundNegation: IS NOT BOUND -> IS BOUND
+src/zcl_mutation_targets.clas.abap:725:7 [block] BlockStatement.IfBodyRemoval: rv_result = -1. -> 
+src/zcl_mutation_targets.clas.abap:725:19 [statement] AbapNumericLiteral.NumberDecrement: -1 -> -2
+src/zcl_mutation_targets.clas.abap:725:19 [statement] AbapNumericLiteral.NumberIncrement: -1 -> 0
+src/zcl_mutation_targets.clas.abap:727:7 [block] BlockStatement.ElseBodyRemoval: rv_result = ir_value->*. -> 
+src/zcl_mutation_targets.clas.abap:732:5 [block] BlockStatement.MethodBodyRemoval: ASSIGN it_values[ iv_index ] TO FIELD-SYMBOL(<lv_value>). IF <lv_value> IS ASSIGNED. rv_result = <lv_value>. ELSE. rv_result = -1. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:733:8 [block] ConditionalExpression.IfConditionToFalse: <lv_value> IS ASSIGNED -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:733:8 [block] ConditionalExpression.IfConditionToTrue: <lv_value> IS ASSIGNED -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:733:19 [block] AbapReferenceCheck.IsAssignedNegation: IS ASSIGNED -> IS NOT ASSIGNED
+src/zcl_mutation_targets.clas.abap:734:7 [block] BlockStatement.IfBodyRemoval: rv_result = <lv_value>. -> 
+src/zcl_mutation_targets.clas.abap:736:7 [block] BlockStatement.ElseBodyRemoval: rv_result = -1. -> 
+src/zcl_mutation_targets.clas.abap:736:19 [statement] AbapNumericLiteral.NumberDecrement: -1 -> -2
+src/zcl_mutation_targets.clas.abap:736:19 [statement] AbapNumericLiteral.NumberIncrement: -1 -> 0
+src/zcl_mutation_targets.clas.abap:741:5 [block] BlockStatement.MethodBodyRemoval: ASSIGN it_values[ iv_index ] TO FIELD-SYMBOL(<lv_value>). IF <lv_value> IS NOT ASSIGNED. rv_result = -1. ELSE. rv_result = <lv_value>. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:742:8 [block] ConditionalExpression.IfConditionToFalse: <lv_value> IS NOT ASSIGNED -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:742:8 [block] ConditionalExpression.IfConditionToTrue: <lv_value> IS NOT ASSIGNED -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:742:19 [block] AbapReferenceCheck.IsNotAssignedNegation: IS NOT ASSIGNED -> IS ASSIGNED
+src/zcl_mutation_targets.clas.abap:743:7 [block] BlockStatement.IfBodyRemoval: rv_result = -1. -> 
+src/zcl_mutation_targets.clas.abap:743:19 [statement] AbapNumericLiteral.NumberDecrement: -1 -> -2
+src/zcl_mutation_targets.clas.abap:743:19 [statement] AbapNumericLiteral.NumberIncrement: -1 -> 0
+src/zcl_mutation_targets.clas.abap:745:7 [block] BlockStatement.ElseBodyRemoval: rv_result = <lv_value>. -> 
+src/zcl_mutation_targets.clas.abap:750:5 [block] BlockStatement.MethodBodyRemoval: IF iv_value IS SUPPLIED. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:750:8 [block] ConditionalExpression.IfConditionToFalse: iv_value IS SUPPLIED -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:750:8 [block] ConditionalExpression.IfConditionToTrue: iv_value IS SUPPLIED -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:750:17 [block] AbapSuppliedCheck.IsSuppliedNegation: IS SUPPLIED -> IS NOT SUPPLIED
+src/zcl_mutation_targets.clas.abap:751:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:751:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:756:5 [block] BlockStatement.MethodBodyRemoval: IF iv_value IS NOT SUPPLIED. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:756:8 [block] ConditionalExpression.IfConditionToFalse: iv_value IS NOT SUPPLIED -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:756:8 [block] ConditionalExpression.IfConditionToTrue: iv_value IS NOT SUPPLIED -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:756:17 [block] AbapSuppliedCheck.IsNotSuppliedNegation: IS NOT SUPPLIED -> IS SUPPLIED
+src/zcl_mutation_targets.clas.abap:757:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:757:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:762:5 [block] BlockStatement.MethodBodyRemoval: READ TABLE it_values WITH KEY table_line = iv_value TRANSPORTING NO FIELDS. IF sy-subrc = 0. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:763:8 [block] ConditionalExpression.IfConditionToFalse: sy-subrc = 0 -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:763:8 [block] ConditionalExpression.IfConditionToTrue: sy-subrc = 0 -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:763:17 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:763:19 [block] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:764:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:764:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:769:5 [block] BlockStatement.MethodBodyRemoval: READ TABLE it_values WITH KEY table_line = iv_value TRANSPORTING NO FIELDS. IF sy-subrc <> 0. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:770:8 [block] ConditionalExpression.IfConditionToFalse: sy-subrc <> 0 -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:770:8 [block] ConditionalExpression.IfConditionToTrue: sy-subrc <> 0 -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:770:17 [block] EqualityOperator.InequalityNegation: <> -> =
+src/zcl_mutation_targets.clas.abap:770:20 [block] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:771:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:771:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:779:5 [block] BlockStatement.MethodBodyRemoval: IF iv_value BETWEEN iv_low AND iv_high. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:779:8 [block] ConditionalExpression.IfConditionToFalse: iv_value BETWEEN iv_low AND iv_high -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:779:8 [block] ConditionalExpression.IfConditionToTrue: iv_value BETWEEN iv_low AND iv_high -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:779:17 [block] AbapInterval.BetweenNegation: BETWEEN -> NOT BETWEEN
+src/zcl_mutation_targets.clas.abap:780:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:780:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:785:5 [block] BlockStatement.MethodBodyRemoval: IF iv_value NOT BETWEEN iv_low AND iv_high. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:785:8 [block] ConditionalExpression.IfConditionToFalse: iv_value NOT BETWEEN iv_low AND iv_high -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:785:8 [block] ConditionalExpression.IfConditionToTrue: iv_value NOT BETWEEN iv_low AND iv_high -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:785:17 [block] AbapInterval.NotBetweenNegation: NOT BETWEEN -> BETWEEN
+src/zcl_mutation_targets.clas.abap:786:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:786:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:791:5 [block] BlockStatement.MethodBodyRemoval: IF iv_value IN it_range. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:791:8 [block] ConditionalExpression.IfConditionToFalse: iv_value IN it_range -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:791:8 [block] ConditionalExpression.IfConditionToTrue: iv_value IN it_range -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:791:17 [block] AbapInterval.InNegation: IN -> NOT IN
+src/zcl_mutation_targets.clas.abap:792:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:792:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:797:5 [block] BlockStatement.MethodBodyRemoval: IF iv_value NOT IN it_range. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:797:8 [block] ConditionalExpression.IfConditionToFalse: iv_value NOT IN it_range -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:797:8 [block] ConditionalExpression.IfConditionToTrue: iv_value NOT IN it_range -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:797:17 [block] AbapInterval.NotInNegation: NOT IN -> IN
+src/zcl_mutation_targets.clas.abap:798:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:798:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:806:5 [block] BlockStatement.MethodBodyRemoval: rv_result = 'Hello'. -> 
+src/zcl_mutation_targets.clas.abap:806:17 [statement] StringLiteral.FilledStringToEmpty: 'Hello' -> ''
+src/zcl_mutation_targets.clas.abap:810:5 [block] BlockStatement.MethodBodyRemoval: rv_result = `Hello`. -> 
+src/zcl_mutation_targets.clas.abap:810:17 [statement] StringLiteral.FilledStringToEmpty: `Hello` -> ``
+src/zcl_mutation_targets.clas.abap:814:5 [block] BlockStatement.MethodBodyRemoval: IF iv_text = ``. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:814:8 [block] ConditionalExpression.IfConditionToFalse: iv_text = `` -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:814:8 [block] ConditionalExpression.IfConditionToTrue: iv_text = `` -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:814:16 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:814:18 [block] StringLiteral.EmptyStringToFilled: `` -> `Stryker was here!`
+src/zcl_mutation_targets.clas.abap:815:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:815:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:820:5 [block] BlockStatement.MethodBodyRemoval: rv_result = |Hello { iv_name }|. -> 
+src/zcl_mutation_targets.clas.abap:820:17 [statement] StringLiteral.TemplateToEmpty: |Hello { iv_name }| -> ||
+src/zcl_mutation_targets.clas.abap:827:5 [block] BlockStatement.MethodBodyRemoval: rv_result = to_upper( iv_text ). -> 
+src/zcl_mutation_targets.clas.abap:827:17 [statement] MethodExpression.ToUpperToLower: to_upper -> to_lower
+src/zcl_mutation_targets.clas.abap:831:5 [block] BlockStatement.MethodBodyRemoval: rv_result = to_lower( iv_text ). -> 
+src/zcl_mutation_targets.clas.abap:831:17 [statement] MethodExpression.ToLowerToUpper: to_lower -> to_upper
+src/zcl_mutation_targets.clas.abap:835:5 [block] BlockStatement.MethodBodyRemoval: rv_result = substring( val = iv_text off = 0 len = 3 ). -> 
+src/zcl_mutation_targets.clas.abap:835:17 [statement] MethodExpression.SubstringRemoval: substring( val = iv_text off = 0 len = 3 ) -> iv_text
+src/zcl_mutation_targets.clas.abap:835:48 [statement] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:835:56 [statement] AbapNumericLiteral.NumberDecrement: 3 -> 2
+src/zcl_mutation_targets.clas.abap:835:56 [statement] AbapNumericLiteral.NumberIncrement: 3 -> 4
+src/zcl_mutation_targets.clas.abap:839:5 [block] BlockStatement.MethodBodyRemoval: rv_result = reverse( iv_text ). -> 
+src/zcl_mutation_targets.clas.abap:839:17 [statement] MethodExpression.ReverseRemoval: reverse( iv_text ) -> iv_text
+src/zcl_mutation_targets.clas.abap:843:5 [block] BlockStatement.MethodBodyRemoval: rv_result = nmin( val1 = iv_a val2 = iv_b ). -> 
+src/zcl_mutation_targets.clas.abap:843:17 [statement] MethodExpression.NminToNmax: nmin -> nmax
+src/zcl_mutation_targets.clas.abap:847:5 [block] BlockStatement.MethodBodyRemoval: rv_result = nmax( val1 = iv_a val2 = iv_b ). -> 
+src/zcl_mutation_targets.clas.abap:847:17 [statement] MethodExpression.NmaxToNmin: nmax -> nmin
+src/zcl_mutation_targets.clas.abap:851:5 [block] BlockStatement.MethodBodyRemoval: rv_result = condense( iv_text ). -> 
+src/zcl_mutation_targets.clas.abap:851:17 [statement] AbapStringFunction.CondenseRemoval: condense( iv_text ) -> iv_text
+src/zcl_mutation_targets.clas.abap:855:5 [block] BlockStatement.MethodBodyRemoval: rv_result = shift_left( val = iv_text circular = 2 ). -> 
+src/zcl_mutation_targets.clas.abap:855:17 [statement] AbapStringFunction.ShiftLeftToRight: shift_left -> shift_right
+src/zcl_mutation_targets.clas.abap:855:54 [statement] AbapNumericLiteral.NumberDecrement: 2 -> 1
+src/zcl_mutation_targets.clas.abap:855:54 [statement] AbapNumericLiteral.NumberIncrement: 2 -> 3
+src/zcl_mutation_targets.clas.abap:859:5 [block] BlockStatement.MethodBodyRemoval: rv_result = shift_right( val = iv_text circular = 2 ). -> 
+src/zcl_mutation_targets.clas.abap:859:17 [statement] AbapStringFunction.ShiftRightToLeft: shift_right -> shift_left
+src/zcl_mutation_targets.clas.abap:859:55 [statement] AbapNumericLiteral.NumberDecrement: 2 -> 1
+src/zcl_mutation_targets.clas.abap:859:55 [statement] AbapNumericLiteral.NumberIncrement: 2 -> 3
+src/zcl_mutation_targets.clas.abap:863:5 [block] BlockStatement.MethodBodyRemoval: rv_result = substring_before( val = iv_text sub = `-` ). -> 
+src/zcl_mutation_targets.clas.abap:863:17 [statement] AbapStringFunction.SubstringBeforeToAfter: substring_before -> substring_after
+src/zcl_mutation_targets.clas.abap:863:55 [statement] StringLiteral.FilledStringToEmpty: `-` -> ``
+src/zcl_mutation_targets.clas.abap:867:5 [block] BlockStatement.MethodBodyRemoval: rv_result = substring_after( val = iv_text sub = `-` ). -> 
+src/zcl_mutation_targets.clas.abap:867:17 [statement] AbapStringFunction.SubstringAfterToBefore: substring_after -> substring_before
+src/zcl_mutation_targets.clas.abap:867:54 [statement] StringLiteral.FilledStringToEmpty: `-` -> ``
+src/zcl_mutation_targets.clas.abap:871:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_text. -> 
+src/zcl_mutation_targets.clas.abap:871:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_text. TRANSLATE rv_result TO UPPER CASE. -> 
+src/zcl_mutation_targets.clas.abap:872:28 [statement] AbapStringFunction.TranslateUpperToLower: UPPER -> LOWER
+src/zcl_mutation_targets.clas.abap:876:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_text. -> 
+src/zcl_mutation_targets.clas.abap:876:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_text. TRANSLATE rv_result TO LOWER CASE. -> 
+src/zcl_mutation_targets.clas.abap:877:28 [statement] AbapStringFunction.TranslateLowerToUpper: LOWER -> UPPER
+src/zcl_mutation_targets.clas.abap:881:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_text. -> 
+src/zcl_mutation_targets.clas.abap:881:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_text. REPLACE ALL OCCURRENCES OF `a` IN rv_result WITH `o`. -> 
+src/zcl_mutation_targets.clas.abap:882:13 [statement] AbapStringFunction.ReplaceAllToFirst: ALL OCCURRENCES -> FIRST OCCURRENCE
+src/zcl_mutation_targets.clas.abap:882:32 [statement] StringLiteral.FilledStringToEmpty: `a` -> ``
+src/zcl_mutation_targets.clas.abap:882:54 [statement] StringLiteral.FilledStringToEmpty: `o` -> ``
+src/zcl_mutation_targets.clas.abap:886:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_text. -> 
+src/zcl_mutation_targets.clas.abap:886:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_text. REPLACE FIRST OCCURRENCE OF `a` IN rv_result WITH `o`. -> 
+src/zcl_mutation_targets.clas.abap:887:13 [statement] AbapStringFunction.ReplaceFirstToAll: FIRST OCCURRENCE -> ALL OCCURRENCES
+src/zcl_mutation_targets.clas.abap:887:33 [statement] StringLiteral.FilledStringToEmpty: `a` -> ``
+src/zcl_mutation_targets.clas.abap:887:55 [statement] StringLiteral.FilledStringToEmpty: `o` -> ``
+src/zcl_mutation_targets.clas.abap:891:5 [block] BlockStatement.MethodBodyRemoval: rv_result = strlen( iv_text ). -> 
+src/zcl_mutation_targets.clas.abap:891:17 [statement] AbapStringFunction.StrlenToZero: strlen( iv_text ) -> 0
+src/zcl_mutation_targets.clas.abap:898:5 [block] BlockStatement.MethodBodyRemoval: IF iv_text CO iv_operand. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:898:8 [block] ConditionalExpression.IfConditionToFalse: iv_text CO iv_operand -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:898:8 [block] ConditionalExpression.IfConditionToTrue: iv_text CO iv_operand -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:898:16 [block] AbapStringCompare.CoToCn: CO -> CN
+src/zcl_mutation_targets.clas.abap:899:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:899:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:904:5 [block] BlockStatement.MethodBodyRemoval: IF iv_text CN iv_operand. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:904:8 [block] ConditionalExpression.IfConditionToFalse: iv_text CN iv_operand -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:904:8 [block] ConditionalExpression.IfConditionToTrue: iv_text CN iv_operand -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:904:16 [block] AbapStringCompare.CnToCo: CN -> CO
+src/zcl_mutation_targets.clas.abap:905:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:905:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:910:5 [block] BlockStatement.MethodBodyRemoval: IF iv_text CA iv_operand. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:910:8 [block] ConditionalExpression.IfConditionToFalse: iv_text CA iv_operand -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:910:8 [block] ConditionalExpression.IfConditionToTrue: iv_text CA iv_operand -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:910:16 [block] AbapStringCompare.CaToNa: CA -> NA
+src/zcl_mutation_targets.clas.abap:911:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:911:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:916:5 [block] BlockStatement.MethodBodyRemoval: IF iv_text NA iv_operand. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:916:8 [block] ConditionalExpression.IfConditionToFalse: iv_text NA iv_operand -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:916:8 [block] ConditionalExpression.IfConditionToTrue: iv_text NA iv_operand -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:916:16 [block] AbapStringCompare.NaToCa: NA -> CA
+src/zcl_mutation_targets.clas.abap:917:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:917:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:922:5 [block] BlockStatement.MethodBodyRemoval: IF iv_text CS iv_operand. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:922:8 [block] ConditionalExpression.IfConditionToFalse: iv_text CS iv_operand -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:922:8 [block] ConditionalExpression.IfConditionToTrue: iv_text CS iv_operand -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:922:16 [block] AbapStringCompare.CsToNs: CS -> NS
+src/zcl_mutation_targets.clas.abap:923:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:923:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:928:5 [block] BlockStatement.MethodBodyRemoval: IF iv_text NS iv_operand. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:928:8 [block] ConditionalExpression.IfConditionToFalse: iv_text NS iv_operand -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:928:8 [block] ConditionalExpression.IfConditionToTrue: iv_text NS iv_operand -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:928:16 [block] AbapStringCompare.NsToCs: NS -> CS
+src/zcl_mutation_targets.clas.abap:929:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:929:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:934:5 [block] BlockStatement.MethodBodyRemoval: IF iv_text CP iv_operand. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:934:8 [block] ConditionalExpression.IfConditionToFalse: iv_text CP iv_operand -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:934:8 [block] ConditionalExpression.IfConditionToTrue: iv_text CP iv_operand -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:934:16 [block] AbapStringCompare.CpToNp: CP -> NP
+src/zcl_mutation_targets.clas.abap:935:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:935:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:940:5 [block] BlockStatement.MethodBodyRemoval: IF iv_text NP iv_operand. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:940:8 [block] ConditionalExpression.IfConditionToFalse: iv_text NP iv_operand -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:940:8 [block] ConditionalExpression.IfConditionToTrue: iv_text NP iv_operand -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:940:16 [block] AbapStringCompare.NpToCp: NP -> CP
+src/zcl_mutation_targets.clas.abap:941:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:941:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:946:5 [block] BlockStatement.MethodBodyRemoval: IF iv_text CP 'abc*'. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:946:8 [block] ConditionalExpression.IfConditionToFalse: iv_text CP 'abc*' -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:946:8 [block] ConditionalExpression.IfConditionToTrue: iv_text CP 'abc*' -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:946:16 [block] AbapStringCompare.CpToNp: CP -> NP
+src/zcl_mutation_targets.clas.abap:946:19 [block] AbapPattern.PrefixToSuffix: 'abc*' -> '*abc'
+src/zcl_mutation_targets.clas.abap:946:19 [block] StringLiteral.FilledStringToEmpty: 'abc*' -> ''
+src/zcl_mutation_targets.clas.abap:947:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:947:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:952:5 [block] BlockStatement.MethodBodyRemoval: IF iv_text CP '*abc'. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:952:8 [block] ConditionalExpression.IfConditionToFalse: iv_text CP '*abc' -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:952:8 [block] ConditionalExpression.IfConditionToTrue: iv_text CP '*abc' -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:952:16 [block] AbapStringCompare.CpToNp: CP -> NP
+src/zcl_mutation_targets.clas.abap:952:19 [block] AbapPattern.SuffixToPrefix: '*abc' -> 'abc*'
+src/zcl_mutation_targets.clas.abap:952:19 [block] StringLiteral.FilledStringToEmpty: '*abc' -> ''
+src/zcl_mutation_targets.clas.abap:953:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:953:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:963:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `^abc` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:963:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `^abc` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:963:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `^abc` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:963:39 [block] Regex.AnchorStartRemoval: `^abc` -> `abc`
+src/zcl_mutation_targets.clas.abap:964:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:964:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:969:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `abc$` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:969:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `abc$` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:969:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `abc$` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:969:39 [block] Regex.AnchorEndRemoval: `abc$` -> `abc`
+src/zcl_mutation_targets.clas.abap:970:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:970:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:975:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `[abc]` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:975:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `[abc]` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:975:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `[abc]` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:975:39 [block] Regex.CharacterClassNegation: `[abc]` -> `[^abc]`
+src/zcl_mutation_targets.clas.abap:976:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:976:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:981:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `[^abc]` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:981:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `[^abc]` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:981:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `[^abc]` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:981:39 [block] Regex.CharacterClassNegation: `[^abc]` -> `[abc]`
+src/zcl_mutation_targets.clas.abap:982:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:982:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:987:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `\d` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:987:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `\d` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:987:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `\d` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:987:39 [block] Regex.PredefinedCharacterClassNegation: `\d` -> `\D`
+src/zcl_mutation_targets.clas.abap:988:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:988:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:993:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `\D` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:993:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `\D` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:993:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `\D` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:993:39 [block] Regex.PredefinedCharacterClassNegation: `\D` -> `\d`
+src/zcl_mutation_targets.clas.abap:994:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:994:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:999:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `\s` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:999:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `\s` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:999:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `\s` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:999:39 [block] Regex.PredefinedCharacterClassNegation: `\s` -> `\S`
+src/zcl_mutation_targets.clas.abap:1000:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1000:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1005:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `\S` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1005:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `\S` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1005:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `\S` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1005:39 [block] Regex.PredefinedCharacterClassNegation: `\S` -> `\s`
+src/zcl_mutation_targets.clas.abap:1006:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1006:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1011:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `\w` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1011:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `\w` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1011:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `\w` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1011:39 [block] Regex.PredefinedCharacterClassNegation: `\w` -> `\W`
+src/zcl_mutation_targets.clas.abap:1012:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1012:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1017:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `\W` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1017:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `\W` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1017:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `\W` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1017:39 [block] Regex.PredefinedCharacterClassNegation: `\W` -> `\w`
+src/zcl_mutation_targets.clas.abap:1018:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1018:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1023:5 [block] BlockStatement.MethodBodyRemoval: IF matches( val = iv_text pcre = `colou?r` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1023:8 [block] ConditionalExpression.IfConditionToFalse: matches( val = iv_text pcre = `colou?r` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1023:8 [block] ConditionalExpression.IfConditionToTrue: matches( val = iv_text pcre = `colou?r` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1023:38 [block] Regex.QuantifierRemoval: `colou?r` -> `colour`
+src/zcl_mutation_targets.clas.abap:1024:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1024:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1029:5 [block] BlockStatement.MethodBodyRemoval: IF matches( val = iv_text pcre = `ab*c` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1029:8 [block] ConditionalExpression.IfConditionToFalse: matches( val = iv_text pcre = `ab*c` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1029:8 [block] ConditionalExpression.IfConditionToTrue: matches( val = iv_text pcre = `ab*c` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1029:38 [block] Regex.QuantifierRemoval: `ab*c` -> `abc`
+src/zcl_mutation_targets.clas.abap:1030:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1030:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1035:5 [block] BlockStatement.MethodBodyRemoval: IF matches( val = iv_text pcre = `ab+c` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1035:8 [block] ConditionalExpression.IfConditionToFalse: matches( val = iv_text pcre = `ab+c` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1035:8 [block] ConditionalExpression.IfConditionToTrue: matches( val = iv_text pcre = `ab+c` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1035:38 [block] Regex.QuantifierRemoval: `ab+c` -> `abc`
+src/zcl_mutation_targets.clas.abap:1036:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1036:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1041:5 [block] BlockStatement.MethodBodyRemoval: IF matches( val = iv_text pcre = `ab{1,3}c` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1041:8 [block] ConditionalExpression.IfConditionToFalse: matches( val = iv_text pcre = `ab{1,3}c` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1041:8 [block] ConditionalExpression.IfConditionToTrue: matches( val = iv_text pcre = `ab{1,3}c` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1041:38 [block] Regex.QuantifierRemoval: `ab{1,3}c` -> `abc`
+src/zcl_mutation_targets.clas.abap:1042:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1042:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1047:5 [block] BlockStatement.MethodBodyRemoval: IF matches( val = iv_text pcre = `ab+?c` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1047:8 [block] ConditionalExpression.IfConditionToFalse: matches( val = iv_text pcre = `ab+?c` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1047:8 [block] ConditionalExpression.IfConditionToTrue: matches( val = iv_text pcre = `ab+?c` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1047:38 [block] Regex.QuantifierRemoval: `ab+?c` -> `abc`
+src/zcl_mutation_targets.clas.abap:1048:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1048:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1053:5 [block] BlockStatement.MethodBodyRemoval: IF matches( val = iv_text pcre = `ab++c` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1053:8 [block] ConditionalExpression.IfConditionToFalse: matches( val = iv_text pcre = `ab++c` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1053:8 [block] ConditionalExpression.IfConditionToTrue: matches( val = iv_text pcre = `ab++c` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1053:38 [block] Regex.QuantifierRemoval: `ab++c` -> `abc`
+src/zcl_mutation_targets.clas.abap:1054:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1054:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1059:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `foo(?=bar)` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1059:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `foo(?=bar)` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1059:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `foo(?=bar)` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1059:39 [block] Regex.LookaroundNegation: `foo(?=bar)` -> `foo(?!bar)`
+src/zcl_mutation_targets.clas.abap:1060:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1060:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1065:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `foo(?!bar)` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1065:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `foo(?!bar)` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1065:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `foo(?!bar)` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1065:39 [block] Regex.LookaroundNegation: `foo(?!bar)` -> `foo(?=bar)`
+src/zcl_mutation_targets.clas.abap:1066:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1066:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1071:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `(?<=EUR )\d+` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1071:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `(?<=EUR )\d+` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1071:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `(?<=EUR )\d+` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1071:39 [block] Regex.LookaroundNegation: `(?<=EUR )\d+` -> `(?<!EUR )\d+`
+src/zcl_mutation_targets.clas.abap:1071:39 [block] Regex.PredefinedCharacterClassNegation: `(?<=EUR )\d+` -> `(?<=EUR )\D+`
+src/zcl_mutation_targets.clas.abap:1071:39 [block] Regex.QuantifierRemoval: `(?<=EUR )\d+` -> `(?<=EUR )\d`
+src/zcl_mutation_targets.clas.abap:1072:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1072:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1077:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `(?<!EUR )\b\d+` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1077:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `(?<!EUR )\b\d+` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1077:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `(?<!EUR )\b\d+` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1077:39 [block] Regex.LookaroundNegation: `(?<!EUR )\b\d+` -> `(?<=EUR )\b\d+`
+src/zcl_mutation_targets.clas.abap:1077:39 [block] Regex.PredefinedCharacterClassNegation: `(?<!EUR )\b\d+` -> `(?<!EUR )\b\D+`
+src/zcl_mutation_targets.clas.abap:1077:39 [block] Regex.QuantifierRemoval: `(?<!EUR )\b\d+` -> `(?<!EUR )\b\d`
+src/zcl_mutation_targets.clas.abap:1078:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1078:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1083:5 [block] BlockStatement.MethodBodyRemoval: IF contains( val = iv_text pcre = `\p{Lu}` ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1083:8 [block] ConditionalExpression.IfConditionToFalse: contains( val = iv_text pcre = `\p{Lu}` ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1083:8 [block] ConditionalExpression.IfConditionToTrue: contains( val = iv_text pcre = `\p{Lu}` ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1083:39 [block] Regex.UnicodeCharacterClassNegation: `\p{Lu}` -> `\P{Lu}`
+src/zcl_mutation_targets.clas.abap:1084:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1084:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1089:5 [block] BlockStatement.MethodBodyRemoval: FIND PCRE `\d+` IN iv_text MATCH OFFSET DATA(lv_offset). IF sy-subrc = 0. rv_result = lv_offset. ELSE. rv_result = -1. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1089:15 [statement] Regex.PredefinedCharacterClassNegation: `\d+` -> `\D+`
+src/zcl_mutation_targets.clas.abap:1089:15 [statement] Regex.QuantifierRemoval: `\d+` -> `\d`
+src/zcl_mutation_targets.clas.abap:1090:8 [block] ConditionalExpression.IfConditionToFalse: sy-subrc = 0 -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1090:8 [block] ConditionalExpression.IfConditionToTrue: sy-subrc = 0 -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1090:17 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1090:19 [block] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:1091:7 [block] BlockStatement.IfBodyRemoval: rv_result = lv_offset. -> 
+src/zcl_mutation_targets.clas.abap:1093:7 [block] BlockStatement.ElseBodyRemoval: rv_result = -1. -> 
+src/zcl_mutation_targets.clas.abap:1093:19 [statement] AbapNumericLiteral.NumberDecrement: -1 -> -2
+src/zcl_mutation_targets.clas.abap:1093:19 [statement] AbapNumericLiteral.NumberIncrement: -1 -> 0
+src/zcl_mutation_targets.clas.abap:1098:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = iv_text. -> 
+src/zcl_mutation_targets.clas.abap:1098:5 [block] BlockStatement.MethodBodyRemoval: rv_result = iv_text. REPLACE ALL OCCURRENCES OF PCRE `\s+` IN rv_result WITH ` `. -> 
+src/zcl_mutation_targets.clas.abap:1099:13 [statement] AbapStringFunction.ReplaceAllToFirst: ALL OCCURRENCES -> FIRST OCCURRENCE
+src/zcl_mutation_targets.clas.abap:1099:37 [statement] Regex.PredefinedCharacterClassNegation: `\s+` -> `\S+`
+src/zcl_mutation_targets.clas.abap:1099:37 [statement] Regex.QuantifierRemoval: `\s+` -> `\s`
+src/zcl_mutation_targets.clas.abap:1099:61 [statement] StringLiteral.FilledStringToEmpty: ` ` -> ``
+src/zcl_mutation_targets.clas.abap:1106:5 [block] BlockStatement.MethodBodyRemoval: rv_result = VALUE #( ( 1 ) ( 2 ) ( 3 ) ). -> 
+src/zcl_mutation_targets.clas.abap:1106:24 [statement] ArrayDeclaration.ValueConstructorItemsRemoval: ( ( 1 ) ( 2 ) ( 3 ) ) -> ( )
+src/zcl_mutation_targets.clas.abap:1106:28 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:1106:28 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:1106:34 [statement] AbapNumericLiteral.NumberDecrement: 2 -> 1
+src/zcl_mutation_targets.clas.abap:1106:34 [statement] AbapNumericLiteral.NumberIncrement: 2 -> 3
+src/zcl_mutation_targets.clas.abap:1106:40 [statement] AbapNumericLiteral.NumberDecrement: 3 -> 2
+src/zcl_mutation_targets.clas.abap:1106:40 [statement] AbapNumericLiteral.NumberIncrement: 3 -> 4
+src/zcl_mutation_targets.clas.abap:1110:5 [block] BlockStatement.MethodBodyRemoval: rv_result = VALUE #( category = 'A' value = 42 ). -> 
+src/zcl_mutation_targets.clas.abap:1110:24 [statement] ObjectLiteral.ValueConstructorFieldsRemoval: ( category = 'A' value = 42 ) -> ( )
+src/zcl_mutation_targets.clas.abap:1110:37 [statement] StringLiteral.FilledStringToEmpty: 'A' -> ''
+src/zcl_mutation_targets.clas.abap:1110:49 [statement] AbapNumericLiteral.NumberDecrement: 42 -> 41
+src/zcl_mutation_targets.clas.abap:1110:49 [statement] AbapNumericLiteral.NumberIncrement: 42 -> 43
+src/zcl_mutation_targets.clas.abap:1114:5 [block] BlockStatement.MethodBodyRemoval: rv_result = FILTER #( it_items WHERE category = iv_category ). -> 
+src/zcl_mutation_targets.clas.abap:1114:17 [statement] MethodExpression.FilterRemoval: FILTER #( it_items WHERE category = iv_category ) -> it_items
+src/zcl_mutation_targets.clas.abap:1114:51 [statement] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1118:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = it_values. -> 
+src/zcl_mutation_targets.clas.abap:1118:5 [block] BlockStatement.MethodBodyRemoval: rv_result = it_values. SORT rv_result BY table_line ASCENDING. -> 
+src/zcl_mutation_targets.clas.abap:1119:5 [statement] MethodExpression.SortRemoval: SORT rv_result BY table_line ASCENDING. -> 
+src/zcl_mutation_targets.clas.abap:1119:34 [statement] AbapItabSort.AscendingToDescending: ASCENDING -> DESCENDING
+src/zcl_mutation_targets.clas.abap:1123:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = it_values. -> 
+src/zcl_mutation_targets.clas.abap:1123:5 [block] BlockStatement.MethodBodyRemoval: rv_result = it_values. SORT rv_result BY table_line DESCENDING. -> 
+src/zcl_mutation_targets.clas.abap:1124:5 [statement] MethodExpression.SortRemoval: SORT rv_result BY table_line DESCENDING. -> 
+src/zcl_mutation_targets.clas.abap:1124:34 [statement] AbapItabSort.DescendingToAscending: DESCENDING -> ASCENDING
+src/zcl_mutation_targets.clas.abap:1128:5 [block] BlockStatement.MethodBodyRemoval: DATA(lt_sorted) = it_values. SORT lt_sorted BY table_line. READ TABLE lt_sorted WITH KEY table_line = iv_value BINARY SEARCH TRANSPORTING NO FIELDS. IF sy-subrc = 0. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1129:5 [statement] MethodExpression.SortRemoval: SORT lt_sorted BY table_line. -> 
+src/zcl_mutation_targets.clas.abap:1129:23 [statement] AbapItabSort.DefaultToDescending: table_line -> table_line DESCENDING
+src/zcl_mutation_targets.clas.abap:1130:57 [statement] AbapItabRead.BinarySearchRemoval: BINARY SEARCH -> 
+src/zcl_mutation_targets.clas.abap:1131:8 [block] ConditionalExpression.IfConditionToFalse: sy-subrc = 0 -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1131:8 [block] ConditionalExpression.IfConditionToTrue: sy-subrc = 0 -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1131:17 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1131:19 [block] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:1132:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1132:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1137:5 [block] BlockStatement.MethodBodyRemoval: rv_result = it_values[ 1 ]. -> 
+src/zcl_mutation_targets.clas.abap:1137:28 [statement] AbapItabRead.FirstToLastLine: 1 -> lines( it_values )
+src/zcl_mutation_targets.clas.abap:1137:28 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:1137:28 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:1141:5 [block] BlockStatement.MethodBodyRemoval: rv_result = it_values[ lines( it_values ) ]. -> 
+src/zcl_mutation_targets.clas.abap:1141:28 [statement] AbapItabRead.LastToFirstLine: lines( it_values ) -> 1
+src/zcl_mutation_targets.clas.abap:1145:5 [block] BlockStatement.MethodBodyRemoval: IF line_exists( it_values[ table_line = iv_value ] ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1145:8 [block] AbapItabRead.LineExistsNegation: line_exists( it_values[ table_line = iv_value ] ) -> NOT line_exists( it_values[ table_line = iv_value ] )
+src/zcl_mutation_targets.clas.abap:1145:8 [block] ConditionalExpression.IfConditionToFalse: line_exists( it_values[ table_line = iv_value ] ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1145:8 [block] ConditionalExpression.IfConditionToTrue: line_exists( it_values[ table_line = iv_value ] ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1146:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1146:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1151:5 [block] BlockStatement.MethodBodyRemoval: IF NOT line_exists( it_values[ table_line = iv_value ] ). rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1151:8 [block] BooleanLiteral.NotRemoval: NOT -> 
+src/zcl_mutation_targets.clas.abap:1151:8 [block] ConditionalExpression.IfConditionToFalse: NOT line_exists( it_values[ table_line = iv_value ] ) -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1151:8 [block] ConditionalExpression.IfConditionToTrue: NOT line_exists( it_values[ table_line = iv_value ] ) -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1152:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1152:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1157:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = it_values. -> 
+src/zcl_mutation_targets.clas.abap:1157:5 [block] BlockStatement.MethodBodyRemoval: rv_result = it_values. APPEND iv_value TO rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1158:5 [statement] AbapItabModify.AppendToInsertFirst: APPEND iv_value TO rv_result -> INSERT iv_value INTO rv_result INDEX 1
+src/zcl_mutation_targets.clas.abap:1158:5 [statement] AbapItabModify.AppendRemoval: APPEND iv_value TO rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1162:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = it_values. -> 
+src/zcl_mutation_targets.clas.abap:1162:5 [block] BlockStatement.MethodBodyRemoval: rv_result = it_values. INSERT iv_value INTO rv_result INDEX 1. -> 
+src/zcl_mutation_targets.clas.abap:1163:5 [statement] AbapItabModify.InsertFirstToAppend: INSERT iv_value INTO rv_result INDEX 1 -> APPEND iv_value TO rv_result
+src/zcl_mutation_targets.clas.abap:1163:5 [statement] AbapItabModify.InsertRemoval: INSERT iv_value INTO rv_result INDEX 1. -> 
+src/zcl_mutation_targets.clas.abap:1163:42 [statement] AbapNumericLiteral.NumberDecrement: 1 -> 0
+src/zcl_mutation_targets.clas.abap:1163:42 [statement] AbapNumericLiteral.NumberIncrement: 1 -> 2
+src/zcl_mutation_targets.clas.abap:1167:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = it_values. -> 
+src/zcl_mutation_targets.clas.abap:1167:5 [block] BlockStatement.MethodBodyRemoval: rv_result = it_values. INSERT iv_value INTO TABLE rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1168:5 [statement] AbapItabModify.InsertRemoval: INSERT iv_value INTO TABLE rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1172:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = it_items. -> 
+src/zcl_mutation_targets.clas.abap:1172:5 [block] BlockStatement.MethodBodyRemoval: rv_result = it_items. COLLECT is_item INTO rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1173:5 [statement] AbapItabModify.CollectToAppend: COLLECT is_item INTO rv_result -> APPEND is_item TO rv_result
+src/zcl_mutation_targets.clas.abap:1173:5 [statement] AbapItabModify.CollectRemoval: COLLECT is_item INTO rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1177:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = it_values. -> 
+src/zcl_mutation_targets.clas.abap:1177:5 [block] BlockStatement.MethodBodyRemoval: rv_result = it_values. MODIFY rv_result FROM iv_value INDEX iv_index. -> 
+src/zcl_mutation_targets.clas.abap:1178:5 [statement] AbapItabModify.ModifyRemoval: MODIFY rv_result FROM iv_value INDEX iv_index. -> 
+src/zcl_mutation_targets.clas.abap:1182:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = it_values. -> 
+src/zcl_mutation_targets.clas.abap:1182:5 [block] BlockStatement.MethodBodyRemoval: rv_result = it_values. DELETE rv_result WHERE table_line = iv_value. -> 
+src/zcl_mutation_targets.clas.abap:1183:5 [statement] AbapItabModify.DeleteRemoval: DELETE rv_result WHERE table_line = iv_value. -> 
+src/zcl_mutation_targets.clas.abap:1183:39 [statement] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1187:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = it_values. -> 
+src/zcl_mutation_targets.clas.abap:1187:5 [block] BlockStatement.MethodBodyRemoval: rv_result = it_values. SORT rv_result BY table_line. DELETE ADJACENT DUPLICATES FROM rv_result COMPARING table_line. -> 
+src/zcl_mutation_targets.clas.abap:1188:5 [statement] MethodExpression.SortRemoval: SORT rv_result BY table_line. -> 
+src/zcl_mutation_targets.clas.abap:1188:23 [statement] AbapItabSort.DefaultToDescending: table_line -> table_line DESCENDING
+src/zcl_mutation_targets.clas.abap:1189:5 [statement] MethodExpression.DeleteAdjacentDuplicatesRemoval: DELETE ADJACENT DUPLICATES FROM rv_result COMPARING table_line. -> 
+src/zcl_mutation_targets.clas.abap:1193:5 [block] BlockStatement.MethodBodyRemoval: rv_result = VALUE #( it_values[ iv_index ] OPTIONAL ). -> 
+src/zcl_mutation_targets.clas.abap:1193:17 [statement] AbapTableExpression.OptionalRemoval: VALUE #( it_values[ iv_index ] OPTIONAL ) -> it_values[ iv_index ]
+src/zcl_mutation_targets.clas.abap:1197:5 [block] BlockStatement.MethodBodyRemoval: rv_result = VALUE #( it_values[ iv_index ] DEFAULT -1 ). -> 
+src/zcl_mutation_targets.clas.abap:1197:17 [statement] AbapTableExpression.DefaultRemoval: VALUE #( it_values[ iv_index ] DEFAULT -1 ) -> it_values[ iv_index ]
+src/zcl_mutation_targets.clas.abap:1197:56 [statement] AbapNumericLiteral.NumberDecrement: -1 -> -2
+src/zcl_mutation_targets.clas.abap:1197:56 [statement] AbapNumericLiteral.NumberIncrement: -1 -> 0
+src/zcl_mutation_targets.clas.abap:1201:5 [block] BlockStatement.MethodBodyRemoval: rv_result = VALUE #( BASE it_values ( iv_value ) ). -> 
+src/zcl_mutation_targets.clas.abap:1201:26 [statement] AbapConstructor.BaseRemoval: BASE it_values -> 
+src/zcl_mutation_targets.clas.abap:1205:5 [block] BlockStatement.MethodBodyRemoval: rv_result = CORRESPONDING #( is_item MAPPING cat = category amount = value ). -> 
+src/zcl_mutation_targets.clas.abap:1205:42 [statement] AbapConstructor.MappingRemoval: MAPPING cat = category amount = value -> 
+src/zcl_mutation_targets.clas.abap:1209:5 [block] BlockStatement.MethodBodyRemoval: rv_result = REDUCE i( INIT lv_sum = 0 FOR lv_value IN it_values NEXT lv_sum = lv_sum + lv_value ). -> 
+src/zcl_mutation_targets.clas.abap:1209:41 [statement] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:1211:48 [statement] ArithmeticOperator.AdditionNegation: + -> -
+src/zcl_mutation_targets.clas.abap:1211:50 [statement] AbapConstructor.ReduceSumToCount: lv_value -> 1
+src/zcl_mutation_targets.clas.abap:1218:5 [block] BlockStatement.MethodBodyRemoval: SELECT COUNT(*) FROM sflight WHERE carrid = @iv_carrid AND connid = @iv_connid INTO @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1219:13 [statement] AbapSqlWhere.ConditionRemoval: carrid = @iv_carrid AND -> 
+src/zcl_mutation_targets.clas.abap:1219:20 [statement] AbapSqlWhere.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1220:9 [statement] AbapSqlWhere.AndToOr: AND -> OR
+src/zcl_mutation_targets.clas.abap:1220:9 [statement] AbapSqlWhere.ConditionRemoval: AND connid = @iv_connid -> 
+src/zcl_mutation_targets.clas.abap:1220:20 [statement] AbapSqlWhere.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1225:5 [block] BlockStatement.MethodBodyRemoval: SELECT COUNT(*) FROM sflight WHERE carrid = @iv_carrid_1 OR carrid = @iv_carrid_2 INTO @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1226:20 [statement] AbapSqlWhere.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1227:10 [statement] AbapSqlWhere.OrToAnd: OR -> AND
+src/zcl_mutation_targets.clas.abap:1227:20 [statement] AbapSqlWhere.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1232:5 [block] BlockStatement.MethodBodyRemoval: SELECT COUNT(*) FROM sflight WHERE price > @iv_min_price INTO @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1233:19 [statement] AbapSqlWhere.GreaterThanBoundary: > -> >=
+src/zcl_mutation_targets.clas.abap:1233:19 [statement] AbapSqlWhere.GreaterThanNegation: > -> <=
+src/zcl_mutation_targets.clas.abap:1238:5 [statement] AbapSqlResult.SingleToUpToOneRows: SELECT SINGLE carrname FROM scarr WHERE carrid = @iv_carrid INTO @rv_result. -> SELECT carrname FROM scarr WHERE carrid = @iv_carrid INTO @rv_result UP TO 1 ROWS. ENDSELECT.
+src/zcl_mutation_targets.clas.abap:1238:5 [block] BlockStatement.MethodBodyRemoval: SELECT SINGLE carrname FROM scarr WHERE carrid = @iv_carrid INTO @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1239:20 [statement] AbapSqlWhere.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1244:5 [block] BlockStatement.MethodBodyRemoval: SELECT carrid, connid, fldate FROM sflight ORDER BY carrid, connid, fldate INTO TABLE @DATA(lt_flights) UP TO 2 ROWS. rv_result = lines( lt_flights ). -> 
+src/zcl_mutation_targets.clas.abap:1245:16 [statement] AbapSqlResult.DefaultToDescending: carrid -> carrid DESCENDING
+src/zcl_mutation_targets.clas.abap:1245:24 [statement] AbapSqlResult.DefaultToDescending: connid -> connid DESCENDING
+src/zcl_mutation_targets.clas.abap:1245:32 [statement] AbapSqlResult.DefaultToDescending: fldate -> fldate DESCENDING
+src/zcl_mutation_targets.clas.abap:1247:13 [statement] AbapSqlResult.UpToRowsDecrement: 2 -> 1
+src/zcl_mutation_targets.clas.abap:1247:13 [statement] AbapSqlResult.UpToRowsIncrement: 2 -> 3
+src/zcl_mutation_targets.clas.abap:1248:17 [statement] AbapItabRead.LinesToZero: lines( lt_flights ) -> 0
+src/zcl_mutation_targets.clas.abap:1252:5 [block] BlockStatement.MethodBodyRemoval: SELECT DISTINCT carrid FROM sflight INTO TABLE @DATA(lt_carriers). rv_result = lines( lt_carriers ). -> 
+src/zcl_mutation_targets.clas.abap:1252:12 [statement] AbapSqlResult.DistinctRemoval: DISTINCT -> 
+src/zcl_mutation_targets.clas.abap:1254:17 [statement] AbapItabRead.LinesToZero: lines( lt_carriers ) -> 0
+src/zcl_mutation_targets.clas.abap:1258:5 [block] BlockStatement.MethodBodyRemoval: SELECT price FROM sflight ORDER BY price ASCENDING INTO TABLE @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1259:22 [statement] AbapSqlResult.AscendingToDescending: ASCENDING -> DESCENDING
+src/zcl_mutation_targets.clas.abap:1264:5 [block] BlockStatement.MethodBodyRemoval: SELECT price FROM sflight ORDER BY price DESCENDING INTO TABLE @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1265:22 [statement] AbapSqlResult.DescendingToAscending: DESCENDING -> ASCENDING
+src/zcl_mutation_targets.clas.abap:1270:5 [block] BlockStatement.MethodBodyRemoval: SELECT SUM( seatsocc ) FROM sflight WHERE carrid = @iv_carrid INTO @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1270:12 [statement] AbapSqlAggregate.SumToCount: SUM -> COUNT
+src/zcl_mutation_targets.clas.abap:1271:20 [statement] AbapSqlWhere.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1276:5 [block] BlockStatement.MethodBodyRemoval: SELECT COUNT( seatsocc ) FROM sflight WHERE carrid = @iv_carrid INTO @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1276:12 [statement] AbapSqlAggregate.CountToSum: COUNT -> SUM
+src/zcl_mutation_targets.clas.abap:1277:20 [statement] AbapSqlWhere.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1282:5 [block] BlockStatement.MethodBodyRemoval: SELECT MIN( price ) FROM sflight INTO @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1282:12 [statement] AbapSqlAggregate.MinToMax: MIN -> MAX
+src/zcl_mutation_targets.clas.abap:1287:5 [block] BlockStatement.MethodBodyRemoval: SELECT MAX( price ) FROM sflight INTO @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1287:12 [statement] AbapSqlAggregate.MaxToMin: MAX -> MIN
+src/zcl_mutation_targets.clas.abap:1292:5 [block] BlockStatement.MethodBodyRemoval: SELECT COUNT(*) FROM scarr AS c INNER JOIN spfli AS p ON p~carrid = c~carrid INTO @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1293:7 [statement] AbapSqlJoin.InnerToLeftOuter: INNER JOIN -> LEFT OUTER JOIN
+src/zcl_mutation_targets.clas.abap:1293:41 [statement] AbapSqlWhere.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1298:5 [block] BlockStatement.MethodBodyRemoval: SELECT COUNT(*) FROM scarr AS c LEFT OUTER JOIN spfli AS p ON p~carrid = c~carrid INTO @rv_result. -> 
+src/zcl_mutation_targets.clas.abap:1299:7 [statement] AbapSqlJoin.LeftOuterToInner: LEFT OUTER JOIN -> INNER JOIN
+src/zcl_mutation_targets.clas.abap:1299:46 [statement] AbapSqlWhere.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1304:5 [block] BlockStatement.MethodBodyRemoval: IF it_carrids IS NOT INITIAL. SELECT carrid, connid FROM spfli FOR ALL ENTRIES IN @it_carrids WHERE carrid = @it_carrids-table_line INTO TABLE @DATA(lt_connections). rv_result = lines( lt_connections ). ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1304:8 [block] ConditionalExpression.IfConditionToFalse: it_carrids IS NOT INITIAL -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1304:8 [block] ConditionalExpression.IfConditionToTrue: it_carrids IS NOT INITIAL -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1304:19 [block] AbapInitialCheck.IsNotInitialNegation: IS NOT INITIAL -> IS INITIAL
+src/zcl_mutation_targets.clas.abap:1305:7 [block] BlockStatement.IfBodyRemoval: SELECT carrid, connid FROM spfli FOR ALL ENTRIES IN @it_carrids WHERE carrid = @it_carrids-table_line INTO TABLE @DATA(lt_connections). rv_result = lines( lt_connections ). -> 
+src/zcl_mutation_targets.clas.abap:1307:22 [statement] AbapSqlWhere.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1309:19 [statement] AbapItabRead.LinesToZero: lines( lt_connections ) -> 0
+src/zcl_mutation_targets.clas.abap:1317:5 [statement] AbapAuthority.AuthorityCheckRemoval: AUTHORITY-CHECK OBJECT 'S_CARRID' FOR USER iv_user ID 'CARRID' FIELD iv_carrid ID 'ACTVT' FIELD '03'. -> 
+src/zcl_mutation_targets.clas.abap:1317:5 [block] BlockStatement.MethodBodyRemoval: AUTHORITY-CHECK OBJECT 'S_CARRID' FOR USER iv_user ID 'CARRID' FIELD iv_carrid ID 'ACTVT' FIELD '03'. IF sy-subrc = 0. rv_result = abap_true. ENDIF. -> 
+src/zcl_mutation_targets.clas.abap:1320:8 [block] ConditionalExpression.IfConditionToFalse: sy-subrc = 0 -> abap_true = abap_false
+src/zcl_mutation_targets.clas.abap:1320:8 [block] ConditionalExpression.IfConditionToTrue: sy-subrc = 0 -> abap_true = abap_true
+src/zcl_mutation_targets.clas.abap:1320:17 [block] EqualityOperator.EqualityNegation: = -> <>
+src/zcl_mutation_targets.clas.abap:1320:19 [block] AbapNumericLiteral.ZeroToOne: 0 -> 1
+src/zcl_mutation_targets.clas.abap:1321:7 [block] BlockStatement.IfBodyRemoval: rv_result = abap_true. -> 
+src/zcl_mutation_targets.clas.abap:1321:19 [statement] BooleanLiteral.TrueNegation: abap_true -> abap_false
+src/zcl_mutation_targets.clas.abap:1326:5 [block] BlockStatement.MethodBodyRemoval: do_commit( ). -> 
+src/zcl_mutation_targets.clas.abap:1330:5 [block] BlockStatement.MethodBodyRemoval: do_rollback( ). -> 
+src/zcl_mutation_targets.clas.abap:1334:5 [block] BlockStatement.MethodBodyRemoval: MESSAGE e001(00) WITH 'Mutation' INTO DATA(lv_message) ##NEEDED. rv_result = sy-msgty. -> 
+src/zcl_mutation_targets.clas.abap:1334:13 [statement] AbapSideEffect.ErrorToInfo: e001 -> i001
+src/zcl_mutation_targets.clas.abap:1334:13 [statement] AbapSideEffect.ErrorToWarning: e001 -> w001
+src/zcl_mutation_targets.clas.abap:1334:27 [statement] StringLiteral.FilledStringToEmpty: 'Mutation' -> ''
+src/zcl_mutation_targets.clas.abap:1335:5 [statement] AbapAssignment.AssignmentRemoval: rv_result = sy-msgty. -> 
+src/zcl_mutation_targets.clas.abap:1339:5 [block] BlockStatement.MethodBodyRemoval: COMMIT WORK. -> 
+src/zcl_mutation_targets.clas.abap:1343:5 [block] BlockStatement.MethodBodyRemoval: ROLLBACK WORK. -> 

@@ -1,0 +1,84 @@
+{
+  "name": "stryker-abap",
+  "private": true,
+  "type": "module",
+  "description": "ABAP mutation testing with StrykerJS",
+  "keywords": [
+    "abap",
+    "mutation-testing",
+    "stryker",
+    "off-stack ABAP",
+    "abap-unit"
+  ],
+  "author": {
+    "name": "Tobias Hofmann",
+    "url": "https://www.itsfullofstars.de"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tobiashofmann/stryker-abap.git"
+  },
+  "homepage": "https://github.com/tobiashofmann/stryker-abap#readme",
+  "bugs": {
+    "url": "https://github.com/tobiashofmann/stryker-abap/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/engine",
+    "packages/abap-lib",
+    "packages/pipeline",
+    "packages/stryker-plugin",
+    "packages/config",
+    "packages/cli"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
+    "test:mutation": "stryker run",
+    "test:reference": "node reference-projects/run.mjs",
+    "docs:generate": "node scripts/generate-reference-docs.mjs",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "reports": "npm run build && npm run reports:clean && npm run reports:tests && npm run reports:e2e && npm run reports:allure && npm run reports:sbom",
+    "reports:clean": "node -e \"for (const d of ['allure-results', 'site-reports/coverage', 'site-reports/allure']) require('node:fs').rmSync(d, { recursive: true, force: true })\"",
+    "reports:tests": "vitest run --config vitest.reports.config.ts --coverage",
+    "reports:e2e": "REPORT_SUITE=e2e vitest run --config vitest.reports.config.ts",
+    "reports:allure": "allure generate allure-results --clean && node scripts/strip-allure-analytics.mjs",
+    "reports:sbom": "cyclonedx-npm --omit dev --output-format JSON --output-file site-reports/sbom.prod.json && cyclonedx-npm --output-format JSON --output-file site-reports/sbom.dev.json && node scripts/sbom-report.mjs site-reports/sbom.prod.json site-reports/sbom-prod.html \"Runtime - without devDependencies\" && node scripts/sbom-report.mjs site-reports/sbom.dev.json site-reports/sbom-dev.html \"Development - with devDependencies\"",
+    "ci": "npm run format:check && npm run build && npm run lint && npm test",
+    "changeset": "changeset",
+    "version-packages": "changeset version && npm install --package-lock-only",
+    "release": "npm run build && changeset publish"
+  },
+  "devDependencies": {
+    "@abaplint/database-sqlite": "2.14.35",
+    "@changesets/cli": "3.1.0",
+    "@cyclonedx/cyclonedx-npm": "7.0.1",
+    "@eslint/js": "10.0.1",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/instrumenter": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "@types/node": "24.19.5",
+    "@vitest/coverage-v8": "5.1.2",
+    "ajv": "8.20.0",
+    "allure": "3.34.1",
+    "allure-vitest": "3.16.0",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "spdx-license-list": "6.12.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitepress": "1.6.4",
+    "vitest": "5.1.2"
+  }
+}

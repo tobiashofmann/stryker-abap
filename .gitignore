@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.stryker-tmp/
+reports/
+.stryker-abap/
+.DS_Store
+
+# Site and quality reports (npm run docs:build, npm run reports)
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+allure-results/
+site-reports/
+_site/

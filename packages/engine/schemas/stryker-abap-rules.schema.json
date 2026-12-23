@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/abap/stryker-abap/schemas/stryker-abap-rules.schema.json",
+  "title": "stryker-abap rules",
+  "description": "Custom mutation rules for stryker-abap (abap.customRules). Each rule is a mutator group with one operator.",
+  "type": "object",
+  "required": ["rules"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/rule"
+      }
+    }
+  },
+  "definitions": {
+    "rule": {
+      "type": "object",
+      "required": ["name", "match", "action"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Group name in PascalCase, unique across all mutators; used in include/exclude and in the report",
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$"
+        },
+        "description": {
+          "type": "string"
+        },
+        "match": {
+          "$ref": "#/definitions/match"
+        },
+        "action": {
+          "$ref": "#/definitions/action"
+        }
+      }
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "description": "Statement class of @abaplint/core (Statements.*), e.g. \"Call\", \"Move\", \"Commit\"",
+          "type": "string",
+          "minLength": 1
+        },
+        "expression": {
+          "description": "Expression class of @abaplint/core (Expressions.*), e.g. \"Constant\", \"Compare\"",
+          "type": "string",
+          "minLength": 1
+        },
+        "pattern": {
+          "description": "Glob on the normalized text (upper case outside literals, whitespace collapsed, no closing period): * any text, ? one character",
+          "type": "string",
+          "minLength": 1
+        },
+        "regex": {
+          "description": "JavaScript regular expression searched in the normalized text; its groups are $1, $2, … in replace",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Exactly one of statement and expression; at most one of pattern and regex"
+    },
+    "action": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": ["remove", "replace", "swap", "negate"],
+          "description": "remove: delete the match; replace: by `with`; swap: two tokens; negate: a condition"
+        },
+        "with": {
+          "description": "For replace: ABAP text; $1, $2, … are groups of regex, ${token:n} the n-th token of the match (1-based)",
+          "type": "string"
+        },
+        "tokens": {
+          "description": "For swap: the two tokens of the match to swap, 1-based, e.g. [1, 3] swaps the operands of a < b",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    }
+  }
+}

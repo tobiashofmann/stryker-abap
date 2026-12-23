@@ -1,0 +1,23 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/engine"
+    },
+    {
+      "path": "packages/abap-lib"
+    },
+    {
+      "path": "packages/pipeline"
+    },
+    {
+      "path": "packages/stryker-plugin"
+    },
+    {
+      "path": "packages/config"
+    },
+    {
+      "path": "packages/cli"
+    }
+  ]
+}
