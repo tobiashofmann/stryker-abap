@@ -96,7 +96,8 @@ on an SAP system or needs objects that are not in the repository. See [known iss
 
 ## Documentation
 
-- [Quickstart](docs/quickstart.md) and [Reading the report](docs/report.md)
+- [Quickstart](docs/quickstart.md) ([auf Deutsch](docs/de/quickstart.md)) and
+  [Reading the report](docs/report.md) ([auf Deutsch](docs/de/report.md))
 - [All options](docs/reference/configuration.md) and [all mutators](docs/reference/mutators.md)
 - [How it works](docs/adr/ADR-001-bridge.md), for the curious
 - [Contributing](CONTRIBUTING.md): packages, build and tests of stryker-abap itself. Security issues:
