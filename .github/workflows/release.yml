@@ -66,6 +66,8 @@ jobs:
       - run: npm install -g npm@12.2.2 --ignore-scripts
       # No install scripts of dependencies in the job that can publish
       - run: npm ci --ignore-scripts
+      # One test loads a plugin that imports the built engine
+      - run: npm run build
       - run: npm test
       # Publishes every package whose version is not on npm yet and tags it (@abap/stryker-cli@<version>, …)
       - run: npm run release

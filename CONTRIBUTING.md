@@ -26,8 +26,8 @@ Requires Node.js 24 or later.
 
 ```sh
 npm ci
-npm test              # Vitest, runs against the TypeScript sources
 npm run build         # tsc -b
+npm test              # Vitest, runs against the TypeScript sources; one test needs the build
 npm run lint          # ESLint (type-aware, needs the build)
 npm run ci            # format check, build, lint, test, as in CI
 npm run test:e2e      # after the build: pipeline and stryker-abap run on the fixture
