@@ -1,6 +1,6 @@
 {
   "name": "@abap/stryker-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "StrykerJS plugins of stryker-abap: Ignore plugin abap-markers, TestRunner abap-unit, reporters abap-json, abap-html, abap-clear-text, abap-dashboard",
   "keywords": [
     "abap",
@@ -40,7 +40,7 @@
     "CHANGELOG.md"
   ],
   "dependencies": {
-    "@abap/stryker-engine": "0.1.0",
+    "@abap/stryker-engine": "0.1.1",
     "@stryker-mutator/api": "10.1.1",
     "mutation-testing-elements": "3.8.4",
     "mutation-testing-metrics": "3.8.4",

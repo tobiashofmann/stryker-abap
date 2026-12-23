@@ -1,5 +1,13 @@
 # @abap/stryker-pipeline
 
+## 0.1.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @abap/stryker-abap-lib@0.1.1
+  - @abap/stryker-engine@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes

@@ -1,5 +1,16 @@
 # @abap/stryker-cli
 
+## 0.1.1
+
+### Patch Changes
+
+- No change in function: first release published by the GitHub workflow.
+- Updated dependencies
+  - @abap/stryker-config@0.1.1
+  - @abap/stryker-engine@0.1.1
+  - @abap/stryker-pipeline@0.1.1
+  - @abap/stryker-plugin@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes
