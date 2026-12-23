@@ -21,10 +21,6 @@ my-abap-project/
 └── stryker.config.mjs      ← new, see step 2
 ```
 
-> [!NOTE]
-> The packages are not on npm yet. Until the first release, build them from a clone and install the files instead of
-> step 1: [Quickstart, "Install"](docs/quickstart.md#1-install).
-
 **1. Install** in the root folder of the repository:
 
 ```sh

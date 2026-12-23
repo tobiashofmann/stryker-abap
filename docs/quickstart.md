@@ -15,23 +15,6 @@ npm init -y
 npm i -D -E @abap/stryker-cli @abap/stryker-config
 ```
 
-**Until the first release on npm**, build the packages from a clone next to your project:
-
-```sh
-git clone https://github.com/tobiashofmann/stryker-abap.git
-cd stryker-abap
-npm ci
-npm run build
-npm pack --workspaces
-```
-
-Then install the six files in your project:
-
-```sh
-npm init -y
-npm i -D ../stryker-abap/abap-stryker-*.tgz
-```
-
 ## 2. Configure
 
 `stryker.config.mjs` in the project folder:

@@ -17,7 +17,7 @@ A push to `main` never publishes anything; only the manually started job `publis
 
 ## Prerequisites
 
-- **npm login, preferably trusted publishing (OIDC):** on npmjs.com, for each package under "Settings → Trusted publishing", add GitHub Actions with the repository `tobiashofmann/stryker-abap`, the workflow `release.yml` and the environment `npm-publish`. The job `publish` has `id-token: write` for this and installs npm 12.2.2 (trusted publishing needs npm 11.5.1 or later); no token is needed then. `repository.url` in the `package.json` files must match the repository exactly (it does). A newly added trusted publisher expires if nothing is published within two days. The setting exists per package; a package has to exist on npm first, so the first version is published by hand (below).
+- **npm login, preferably trusted publishing (OIDC):** on npmjs.com, for each package under "Settings → Trusted publishing", add GitHub Actions with the repository `tobiashofmann/stryker-abap`, the workflow `release.yml` and the environment `npm-publish`. The job `publish` has `id-token: write` for this and installs npm 12.2.2 (trusted publishing needs npm 11.5.1 or later); no token is needed then. `repository.url` in the `package.json` files must match the repository exactly (it does). A newly added trusted publisher expires if nothing is published within two days. The setting exists per package; a new package has to exist on npm first, so its first version is published by hand (below).
 - **Fallback: secret `NPM_TOKEN`** with a granular npm access token (write access to `@abap/*`). Classic tokens ("Automation") no longer exist since November 2025; as announced, npm wants to end direct publishing with granular tokens that bypass two-factor authentication by 2027-02-28. So prefer trusted publishing.
 - **GitHub:** Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests", so the workflow can open the version pull request. Settings → Environments → create `npm-publish` with "Required reviewers" (the maintainer) and only `main` as allowed branch; store the secret `NPM_TOKEN` there instead of in the repository, if used.
 
@@ -30,11 +30,11 @@ npm pack --dry-run -w @abap/stryker-cli   # content of a package (dist, README, 
 
 Every package contains `README.md`, `LICENSE`, `NOTICE` and, after the first `version-packages`, `CHANGELOG.md`; a test checks licence, author and repository fields of all packages. `stryker-abap --version` shows the version of `@abap/stryker-cli`.
 
-## First release
+## Versions
 
-The first release is `0.1.0` for all six packages; the versions and changelogs are already set (`npm run version-packages`), only step 4, publishing, is left. Under SemVer, a `0.x` version marks an API that is not stable yet: a new function, new mutators (they can lower a project's score) or an incompatible change raise the minor version (`0.2.0`), fixes the patch version (`0.1.1`). `1.0.0` follows when options, mutator names and file formats have been stable for a while. The root `package.json` has no version, because it is never published; the version of the project is the tag `v<version>`.
+Under SemVer, a `0.x` version marks an API that is not stable yet: a new function, new mutators (they can lower a project's score) or an incompatible change raise the minor version (`0.2.0`), fixes the patch version (`0.1.1`). `1.0.0` follows when options, mutator names and file formats have been stable for a while. The root `package.json` has no version, because it is never published; the version of the project is the tag `v<version>`.
 
-Publish the first version from a fresh clone, with an npm account that may write to `@abap`:
+Without GitHub Actions, a version can also be published from a fresh clone, with an npm account that may write to `@abap`:
 
 ```sh
 npm login
@@ -46,4 +46,4 @@ npm test
 npm run release
 ```
 
-Until then, the packages are built from a clone: [Quickstart, "Install"](../quickstart.md#1-install).
+npm processes new packages for a few minutes before they can be installed; meanwhile it shows a placeholder.
