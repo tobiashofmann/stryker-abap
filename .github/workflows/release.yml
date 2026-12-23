@@ -69,6 +69,10 @@ jobs:
       # One test loads a plugin that imports the built engine
       - run: npm run build
       - run: npm test
+      # The tags of Changesets are annotated, Git needs an author for them
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       # Publishes every package whose version is not on npm yet and tags it (@abap/stryker-cli@<version>, …)
       - run: npm run release
         env:
