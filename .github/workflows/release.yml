@@ -90,4 +90,6 @@ jobs:
           fi
           git tag "v$version"
           git push origin "v$version"
-          gh release create "v$version" --title "v$version" --notes-file packages/cli/CHANGELOG.md
+          # Only the section of this version, without its heading
+          awk -v heading="## $version" '/^## / { on = ($0 == heading); next } on' packages/cli/CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "v$version" --title "v$version" --notes-file "$RUNNER_TEMP/notes.md"
