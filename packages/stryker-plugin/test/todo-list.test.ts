@@ -164,7 +164,9 @@ describe('todoListHtml', () => {
   it('escapes code and reasons, and its script parses', () => {
     expect(html).toContain('no &lt;effect&gt;');
     expect(html).not.toContain('<effect>');
-    expect(() => new Script(/<script>([\s\S]*)<\/script>/.exec(html)![1]!)).not.toThrow();
+    const script = html.slice(html.indexOf('<script>') + '<script>'.length, html.lastIndexOf('</script>'));
+    expect(script).toContain('TODO_COUNTS');
+    expect(() => new Script(script)).not.toThrow();
   });
 
   it('folds all objects when there are many places', () => {

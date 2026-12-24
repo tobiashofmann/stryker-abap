@@ -102,9 +102,15 @@ export async function transpile(options: TranspileOptions): Promise<void> {
 
 /** The issues in the output of the transpiler: `[Error: ]<rule>, <message>, <file>:<line>`, one per line. */
 export function transpileIssues(output: string): TranspileIssue[] {
-  return [...output.matchAll(/^\s*(?:Error: )?([a-z][a-z0-9_]*), (.*), ([^\s,:]+\.[^\s,:]+):(\d+)\s*$/gm)].map(
-    ([, rule, message, file, line]) => ({ file: file!, line: Number(line), message: `${rule!}: ${message!}` }),
-  );
+  return output.split('\n').flatMap((text) => {
+    // The parts of the file name exclude the dot, so that long lines do not cause excessive backtracking
+    const issue = /^(?:Error: )?([a-z][a-z0-9_]*), (.*), ([^\s,:.]+(?:\.[^\s,:.]+)+):(\d+)$/.exec(text.trim());
+    if (issue === null) {
+      return [];
+    }
+    const [, rule, message, file, line] = issue;
+    return [{ file: file!, line: Number(line), message: `${rule!}: ${message!}` }];
+  });
 }
 
 /** An object left out of the build because it cannot be transpiled. */

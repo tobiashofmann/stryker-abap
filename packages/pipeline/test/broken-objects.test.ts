@@ -55,6 +55,11 @@ describe('transpileIssues', () => {
       },
     ]);
   });
+
+  it('reads long lines without excessive backtracking', { timeout: 2_000 }, () => {
+    expect(transpileIssues('a, , ' + '!.'.repeat(200_000))).toEqual([]);
+    expect(transpileIssues('\n'.repeat(200_000))).toEqual([]);
+  });
 });
 
 describe('objects that cannot be built', () => {

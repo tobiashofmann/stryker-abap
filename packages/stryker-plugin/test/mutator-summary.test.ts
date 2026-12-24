@@ -276,7 +276,8 @@ describe('mutator summary in the HTML report', () => {
     expect(html).toContain("el.localName === 'mte-file'");
     expect(html).toContain('view.selectedMutantStates = ALL_STATES');
     expect(html).toContain('"file":"sales/zcl_order.clas.abap"');
-    const script = /<script>([\s\S]*)<\/script>/.exec(html)![1]!;
+    const script = html.slice(html.indexOf('<script>') + '<script>'.length, html.lastIndexOf('</script>'));
+    expect(script).toContain('function viewOf(');
     // Compiled, not run: no syntax errors in the page script
     expect(() => new Script(script)).not.toThrow();
   });

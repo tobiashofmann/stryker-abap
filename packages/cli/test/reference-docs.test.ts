@@ -56,7 +56,7 @@ describe('generated reference docs', () => {
         top: {
           description: 'Top options',
           properties: {
-            name: { type: 'string', default: 'x', description: 'A | B' },
+            name: { type: 'string', default: 'x', description: 'A | B \\ C' },
             list: { type: 'array', items: { type: 'string' } },
             mode: {
               oneOf: [{ const: false }, { type: 'object', properties: { dir: { type: 'string' } }, required: ['dir'] }],
@@ -66,7 +66,7 @@ describe('generated reference docs', () => {
       },
     });
     expect(text).toContain('## `top`\n\nTop options.\n');
-    expect(text).toContain('| `top.name` | string | `"x"` | A \\| B |');
+    expect(text).toContain('| `top.name` | string | `"x"` | A \\| B \\\\ C |');
     expect(text).toContain('| `top.list` | string[] | – | – |');
     expect(text).toContain('| `top.mode` | `false` \\| object | – | – |');
   });

@@ -152,7 +152,7 @@ function typeOf(node: SchemaNode): string {
 }
 
 function escape(text: string): string {
-  return text.replace(/\|/g, '\\|');
+  return text.replace(/[\\|]/g, '\\$&');
 }
 
 function sentence(text: string): string {

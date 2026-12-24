@@ -133,5 +133,5 @@ function percent(value: number): string {
 }
 
 function trimEnd(line: string): string {
-  return line.replace(/\s+$/, '');
+  return line.trimEnd();
 }
