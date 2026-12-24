@@ -1,5 +1,13 @@
 # @abap/stryker-plugin
 
+## 0.1.2
+
+### Patch Changes
+
+- `abap-clear-text`: trim source lines without excessive backtracking on long runs of spaces (CodeQL `js/polynomial-redos`).
+- Updated dependencies
+  - @abap/stryker-engine@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@abap/stryker-config",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "defineAbapConfig() for stryker-abap: a Stryker configuration for ABAP mutation testing",
   "keywords": [
     "abap",
@@ -37,9 +37,9 @@
     "CHANGELOG.md"
   ],
   "dependencies": {
-    "@abap/stryker-engine": "0.1.1",
-    "@abap/stryker-pipeline": "0.1.1",
-    "@abap/stryker-plugin": "0.1.1",
+    "@abap/stryker-engine": "0.1.2",
+    "@abap/stryker-pipeline": "0.1.2",
+    "@abap/stryker-plugin": "0.1.2",
     "@stryker-mutator/api": "10.1.1",
     "ajv": "8.20.0"
   }

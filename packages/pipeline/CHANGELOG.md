@@ -1,5 +1,14 @@
 # @abap/stryker-pipeline
 
+## 0.1.2
+
+### Patch Changes
+
+- Read the issues in the output of the transpiler without excessive backtracking on long lines (CodeQL `js/polynomial-redos`).
+- Updated dependencies
+  - @abap/stryker-abap-lib@0.1.2
+  - @abap/stryker-engine@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes

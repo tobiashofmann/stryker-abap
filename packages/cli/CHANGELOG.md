@@ -1,5 +1,15 @@
 # @abap/stryker-cli
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies
+  - @abap/stryker-pipeline@0.1.2
+  - @abap/stryker-plugin@0.1.2
+  - @abap/stryker-config@0.1.2
+  - @abap/stryker-engine@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes

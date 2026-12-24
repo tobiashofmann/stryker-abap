@@ -1,6 +1,6 @@
 {
   "name": "@abap/stryker-abap-lib",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "ABAP runtime class ZCL_STRYKER_ABAP (switch points) for stryker-abap, in abapGit format",
   "keywords": [
     "abap",
@@ -39,6 +39,6 @@
     "CHANGELOG.md"
   ],
   "devDependencies": {
-    "@abap/stryker-engine": "0.1.1"
+    "@abap/stryker-engine": "0.1.2"
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "@abap/stryker-cli",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Command line interface of stryker-abap: prepare, run, explain, survivors, coverage, list-mutators",
   "keywords": [
     "abap",
@@ -41,10 +41,10 @@
     "CHANGELOG.md"
   ],
   "dependencies": {
-    "@abap/stryker-config": "0.1.1",
-    "@abap/stryker-engine": "0.1.1",
-    "@abap/stryker-pipeline": "0.1.1",
-    "@abap/stryker-plugin": "0.1.1",
+    "@abap/stryker-config": "0.1.2",
+    "@abap/stryker-engine": "0.1.2",
+    "@abap/stryker-pipeline": "0.1.2",
+    "@abap/stryker-plugin": "0.1.2",
     "@stryker-mutator/api": "10.1.1",
     "@stryker-mutator/core": "10.1.1",
     "commander": "15.1.0"

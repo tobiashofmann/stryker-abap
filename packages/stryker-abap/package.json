@@ -1,6 +1,6 @@
 {
   "name": "stryker-abap",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Mutation testing for ABAP: starts the command stryker-abap of @abap/stryker-cli",
   "keywords": [
     "abap",
@@ -34,6 +34,6 @@
     "CHANGELOG.md"
   ],
   "dependencies": {
-    "@abap/stryker-cli": "0.1.1"
+    "@abap/stryker-cli": "0.1.2"
   }
 }
