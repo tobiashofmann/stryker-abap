@@ -44,6 +44,16 @@ describe('package metadata for the release', () => {
     expect(out).toBe(`${pkg.version}\n`);
   });
 
+  it('the package stryker-abap depends on exactly the version of @abap/stryker-cli it is released with', () => {
+    const cli = JSON.parse(read('packages/cli/package.json')) as { version: string };
+    const pkg = JSON.parse(read('packages/stryker-abap/package.json')) as {
+      version: string;
+      dependencies: Record<string, string>;
+    };
+    expect(pkg.version).toBe(cli.version);
+    expect(pkg.dependencies).toEqual({ '@abap/stryker-cli': cli.version });
+  });
+
   it('the repository is Apache-2.0', () => {
     expect((JSON.parse(read('package.json')) as { license: string }).license).toBe('Apache-2.0');
     expect(read('LICENSE')).toContain('Apache License\n                           Version 2.0, January 2004');

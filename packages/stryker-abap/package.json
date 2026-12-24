@@ -1,0 +1,39 @@
+{
+  "name": "stryker-abap",
+  "version": "0.1.1",
+  "description": "Mutation testing for ABAP: starts the command stryker-abap of @abap/stryker-cli",
+  "keywords": [
+    "abap",
+    "mutation-testing",
+    "stryker",
+    "off-stack ABAP",
+    "abap-unit",
+    "cli"
+  ],
+  "author": {
+    "name": "Tobias Hofmann",
+    "url": "https://www.itsfullofstars.de"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tobiashofmann/stryker-abap.git",
+    "directory": "packages/stryker-abap"
+  },
+  "homepage": "https://github.com/tobiashofmann/stryker-abap#readme",
+  "bugs": {
+    "url": "https://github.com/tobiashofmann/stryker-abap/issues"
+  },
+  "type": "module",
+  "bin": {
+    "stryker-abap": "bin.mjs"
+  },
+  "files": [
+    "bin.mjs",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "dependencies": {
+    "@abap/stryker-cli": "0.1.1"
+  }
+}

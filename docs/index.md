@@ -65,6 +65,7 @@ How to work with it: [Reading the report](/report).
 | `@abap/stryker-config`   | `defineAbapConfig()` for `stryker.config.mjs`                                                            |
 | `@abap/stryker-pipeline` | Schemata, downport, transpiling, postprocessor, `mapping.json`                                           |
 | `@abap/stryker-plugin`   | StrykerJS plugins: ignore plugin, test runner `abap-unit`, reporters `abap-html`, `abap-json` and others |
+| `stryker-abap`           | Starts the command of `@abap/stryker-cli`, for `npx stryker-abap` without an installation                |
 
 How the project itself is tested – code coverage, test results, dependencies and licences – is shown in the
 [quality reports](/quality-reports).

@@ -1,6 +1,6 @@
 # Release
 
-The six packages `@abap/stryker-*` are versioned with [Changesets](https://github.com/changesets/changesets) and published together: they form a fixed group (`fixed` in `.changeset/config.json`) and always share the same version.
+The six packages `@abap/stryker-*` and `stryker-abap`, which only starts the command of `@abap/stryker-cli`, are versioned with [Changesets](https://github.com/changesets/changesets) and published together: they form a fixed group (`fixed` in `.changeset/config.json`) and always share the same version.
 
 ## Access
 

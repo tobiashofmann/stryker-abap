@@ -19,6 +19,7 @@ Conduct in issues and pull requests: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 | [`@abap/stryker-config`](packages/config)         | `defineAbapConfig()` for `stryker.config.mjs`                                                                                                    |
 | [`@abap/stryker-pipeline`](packages/pipeline)     | Schemata, downport, transpile, postprocessor, `mapping.json`                                                                                     |
 | [`@abap/stryker-plugin`](packages/stryker-plugin) | StrykerJS plugins: Ignore plugin `abap-markers`, TestRunner `abap-unit`, reporters `abap-html`, `abap-json`, `abap-clear-text`, `abap-dashboard` |
+| [`stryker-abap`](packages/stryker-abap)           | Starts the command of `@abap/stryker-cli`, for `npx stryker-abap` without an installation                                                        |
 
 ## Development
 

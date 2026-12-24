@@ -35,7 +35,7 @@ export default tseslint.config(
   },
   {
     // Node scripts of the repository
-    files: ['scripts/**/*.mjs', 'reference-projects/*.mjs'],
+    files: ['scripts/**/*.mjs', 'reference-projects/*.mjs', 'packages/stryker-abap/bin.mjs'],
     languageOptions: { globals: { URL: 'readonly', console: 'readonly', process: 'readonly' } },
   },
 );

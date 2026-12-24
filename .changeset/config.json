@@ -6,7 +6,7 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "ignore": [],
-  "fixed": [["@abap/stryker-*"]],
+  "fixed": [["@abap/stryker-*", "stryker-abap"]],
   "linked": [],
   "updateInternalDependencies": "patch"
 }

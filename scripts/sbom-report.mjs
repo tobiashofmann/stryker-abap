@@ -25,11 +25,13 @@ if (!fs.existsSync(inputPath)) {
 }
 
 const sbom = JSON.parse(fs.readFileSync(inputPath, 'utf8'));
-/** Third-party components only: the workspace packages @abap/stryker-* are the project itself. */
+/** Third-party components only: the workspace packages @abap/stryker-* and stryker-abap are the project itself. */
 const components = (sbom.components ?? []).filter((c) => !isOwnPackage(c));
 
 function isOwnPackage(component) {
-  return component.group === '@abap' && component.name.startsWith('stryker-');
+  return component.group
+    ? component.group === '@abap' && component.name.startsWith('stryker-')
+    : component.name === 'stryker-abap';
 }
 
 /** Name as npm shows it: @scope/name for scoped packages. */

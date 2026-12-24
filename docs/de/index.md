@@ -68,6 +68,7 @@ Referenz, Interna und Architekturentscheidungen sind auf Englisch, der Sprache d
 | `@abap/stryker-config`   | `defineAbapConfig()` für `stryker.config.mjs`                                                              |
 | `@abap/stryker-pipeline` | Schemata, Downport, Transpilieren, Postprozessor, `mapping.json`                                           |
 | `@abap/stryker-plugin`   | StrykerJS-Plugins: Ignore-Plugin, TestRunner `abap-unit`, Reporter `abap-html`, `abap-json` und weitere    |
+| `stryker-abap`           | Startet das Kommando von `@abap/stryker-cli`, für `npx stryker-abap` ohne Installation                     |
 
 Wie das Projekt selbst getestet wird – Code-Coverage, Testergebnisse, Abhängigkeiten und Lizenzen – zeigen die
 [Qualitätsberichte](/de/quality-reports).

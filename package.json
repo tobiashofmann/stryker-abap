@@ -32,7 +32,8 @@
     "packages/pipeline",
     "packages/stryker-plugin",
     "packages/config",
-    "packages/cli"
+    "packages/cli",
+    "packages/stryker-abap"
   ],
   "scripts": {
     "build": "tsc -b",
