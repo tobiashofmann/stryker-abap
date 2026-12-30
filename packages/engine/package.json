@@ -1,6 +1,6 @@
 {
   "name": "@abap/stryker-engine",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "ABAP mutation engine for stryker-abap: parsing, mutators, schemata",
   "keywords": [
     "abap",

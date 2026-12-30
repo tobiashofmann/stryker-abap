@@ -1,5 +1,13 @@
 # @abap/stryker-config
 
+## 0.2.0
+
+### Patch Changes
+
+- @abap/stryker-engine@0.2.0
+  - @abap/stryker-pipeline@0.2.0
+  - @abap/stryker-plugin@0.2.0
+
 ## 0.1.2
 
 ### Patch Changes

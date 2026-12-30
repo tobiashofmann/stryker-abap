@@ -1,5 +1,19 @@
 # @abap/stryker-cli
 
+## 0.2.0
+
+### Minor Changes
+
+- b6e0971: `stryker-abap` runs without a config file: the defaults apply, with the ABAP code in `src`. A `stryker.config.mjs` is
+  only needed for other settings.
+
+### Patch Changes
+
+- @abap/stryker-config@0.2.0
+  - @abap/stryker-engine@0.2.0
+  - @abap/stryker-pipeline@0.2.0
+  - @abap/stryker-plugin@0.2.0
+
 ## 0.1.2
 
 ### Patch Changes
