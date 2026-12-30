@@ -23,19 +23,20 @@ export const CONFIG_FILES = [
 ];
 
 export interface LoadedConfig {
-  /** Absolute path of the config file */
-  readonly file: string;
+  /** Absolute path of the config file; `undefined` when the project has none and the defaults apply */
+  readonly file?: string;
   readonly config: ResolvedAbapStrykerConfig;
 }
 
 /**
  * Loads the Stryker config of the project: the given file or the first of {@link CONFIG_FILES}. A config written
- * without `defineAbapConfig` (e.g. JSON with an `abap` section) is resolved with it.
+ * without `defineAbapConfig` (e.g. JSON with an `abap` section) is resolved with it. Without a config file the defaults
+ * of `defineAbapConfig` apply, as long as the project has their source folder.
  */
 export async function loadConfig(projectDir: string, file?: string): Promise<LoadedConfig> {
   const found = file === undefined ? CONFIG_FILES.find((f) => existsSync(path.join(projectDir, f))) : file;
   if (found === undefined) {
-    throw new Error(`No Stryker config found in ${projectDir} (${CONFIG_FILES.slice(0, 3).join(', ')}, …)`);
+    return { config: defaultConfig(projectDir) };
   }
   const absolute = path.resolve(projectDir, found);
   if (!existsSync(absolute)) {
@@ -50,6 +51,19 @@ export async function loadConfig(projectDir: string, file?: string): Promise<Loa
     throw new Error(`${absolute} has no default export with the Stryker options`);
   }
   return { file: absolute, config: isResolved(content) ? content : defineAbapConfig(content as AbapStrykerConfig) };
+}
+
+function defaultConfig(projectDir: string): ResolvedAbapStrykerConfig {
+  const config = defineAbapConfig();
+  const missing = config.abap.sourceDirs.filter((dir) => !existsSync(path.join(projectDir, dir)));
+  if (missing.length > 0) {
+    throw new Error(
+      `No Stryker config found in ${projectDir} (${CONFIG_FILES.slice(0, 3).join(', ')}, …), and no folder ` +
+        `${missing.join(', ')} for the defaults. Run stryker-abap in the root folder of the project, or name the ` +
+        `folders with the ABAP code in abap.sourceDirs of a stryker.config.mjs`,
+    );
+  }
+  return config;
 }
 
 function isResolved(config: object): config is ResolvedAbapStrykerConfig {

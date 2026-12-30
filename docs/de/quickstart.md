@@ -12,18 +12,26 @@ stryker-abap prüft, ob die ABAP-Unit-Tests eines Projekts Fehler im Code bemerk
 
 ```sh
 npm init -y
-npm i -D -E @abap/stryker-cli @abap/stryker-config
+npm i -D -E @abap/stryker-cli
 ```
 
-## 2. Konfigurieren
+## 2. Konfigurieren (optional)
 
-`stryker.config.mjs` im Projektordner:
+Ohne Konfigurationsdatei mutiert stryker-abap den gesamten ABAP-Code im Ordner `src`, mit den Standardeinstellungen. Passt das, geht es mit Schritt 3 weiter.
+
+Für andere Ordner oder Einstellungen das Paket für die Konfiguration installieren:
+
+```sh
+npm i -D -E @abap/stryker-config
+```
+
+und `stryker.config.mjs` im Projektordner anlegen:
 
 ```js
 import { defineAbapConfig } from '@abap/stryker-config';
 
 export default defineAbapConfig({
-  abap: { sourceDirs: ['src'] },
+  abap: { sourceDirs: ['abap'] },
 });
 ```
 

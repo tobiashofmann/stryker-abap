@@ -90,7 +90,7 @@ Covered by 1 test(s):
 (from reports/mutation/mutation.json)
 ```
 
-The commands read the first Stryker configuration in the project (`stryker.config.json`, `.js`, `.mjs`, … as Stryker does) or the one given with `-c, --config`. A configuration without `defineAbapConfig` (e.g. JSON with an `abap` section) is resolved with it. `list-mutators` works without a configuration and then shows only the built-in mutators.
+The commands read the first Stryker configuration in the project (`stryker.config.json`, `.js`, `.mjs`, … as Stryker does) or the one given with `-c, --config`. A configuration without `defineAbapConfig` (e.g. JSON with an `abap` section) is resolved with it. Without a configuration file the defaults of `defineAbapConfig()` apply, as long as the project has the folder `src`; `run` and `prepare` say so. Stryker then suggests `stryker init` in its log; ignore that, it knows nothing about ABAP. Only a direct `npx stryker run` after `prepare` still needs a configuration file. `list-mutators` works without a configuration and then shows only the built-in mutators.
 
 ## Ignore plugin `abap-markers`
 

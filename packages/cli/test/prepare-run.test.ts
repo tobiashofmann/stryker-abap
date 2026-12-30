@@ -128,8 +128,19 @@ describe('stryker-abap prepare', () => {
     expect(reused.out).toContain('stryker-abap: prepare stages of the reused build:\n  transpile     1.0 s  100 %\n');
   });
 
-  it('fails without a config', async () => {
-    await expect(cli(projectWith({}), ['prepare'])).rejects.toThrow('No Stryker config found');
+  it('uses the defaults without a config file and says so', async () => {
+    const dir = projectWith({ 'src/zcl_x.clas.abap': '' });
+    const { out, prepared } = await cli(dir, ['prepare']);
+    expect(prepared).toEqual([
+      { projectDir: dir, sourceDirs: ['src'], outDir: '.stryker-abap', mutators: { exclude: [] } },
+    ]);
+    expect(out).toMatch(/^stryker-abap: no config file, using the defaults \(ABAP code in src\)\n/);
+  });
+
+  it('fails without a config file and without the default source folder, or when the given file is missing', async () => {
+    await expect(cli(projectWith({ 'abap/zcl_x.clas.abap': '' }), ['prepare'])).rejects.toThrow(
+      /No Stryker config found in .*, and no folder src for the defaults\. .*abap\.sourceDirs/,
+    );
     await expect(cli(projectWith({}), ['prepare', '--config', 'nope.mjs'])).rejects.toThrow('nope.mjs not found');
   });
 });
@@ -146,6 +157,17 @@ describe('stryker-abap run', () => {
     expect(options.testRunner).toBe('abap-unit');
     expect(options.concurrency).toBe(2);
     expect(options.abapUnit).toEqual({ outDir: '.stryker-abap', authorityCheck: true });
+  });
+
+  it('starts Stryker with the defaults and no config file when the project has none', async () => {
+    const { stryker } = await cli(projectWith({ 'src/zcl_x.clas.abap': '' }), ['run']);
+    expect(stryker).toHaveLength(1);
+    expect(stryker[0]).not.toHaveProperty('configFile');
+    expect(stryker[0]).toMatchObject({
+      testRunner: 'abap-unit',
+      reporters: ['abap-clear-text', 'progress', 'abap-html', 'abap-json'],
+      mutate: ['.stryker-abap/output/project/zcl_x.clas.mjs'],
+    });
   });
 
   it('reports the time of prepare and Stryker', async () => {

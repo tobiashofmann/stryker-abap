@@ -12,7 +12,7 @@ unless the user asks for that afterwards.
 
 ## 1. Get the survivors
 
-In the ABAP project (the folder with `stryker.config.*`):
+In the ABAP project (the folder with `stryker.config.*`, or with `src/` if there is no config file):
 
 ```sh
 npx stryker-abap survivors --json > reports/mutation/survivors.json

@@ -96,6 +96,11 @@ export function createProgram(env: CliEnvironment = {}): Command {
   };
 
   const build = async (options: BuildOption, loaded: LoadedConfig, changes?: FileChanges) => {
+    if (loaded.file === undefined) {
+      write(
+        `stryker-abap: no config file, using the defaults (ABAP code in ${loaded.config.abap.sourceDirs.join(', ')})\n`,
+      );
+    }
     const start = performance.now();
     const prepareOptions = {
       ...prepareOptionsOf(loaded.config.abap, cwd()),
@@ -140,7 +145,7 @@ export function createProgram(env: CliEnvironment = {}): Command {
   program
     .command('prepare')
     .description('Build the ABAP mutants as switch points and transpile them (before "stryker run")')
-    .option('-c, --config <file>', 'Stryker config file; default stryker.config.* in the project')
+    .option('-c, --config <file>', 'Stryker config file; default stryker.config.* in the project, if there is one')
     .option('--no-cache', 'build even if sources, config and versions are unchanged')
     .option('--timings', 'print the duration of each prepare stage')
     .action(async (options: BuildOption) => {
@@ -150,7 +155,7 @@ export function createProgram(env: CliEnvironment = {}): Command {
   program
     .command('run')
     .description('Prepare, then run Stryker on the transpiled ABAP')
-    .option('-c, --config <file>', 'Stryker config file; default stryker.config.* in the project')
+    .option('-c, --config <file>', 'Stryker config file; default stryker.config.* in the project, if there is one')
     .option('--no-cache', 'build even if sources, config and versions are unchanged')
     .option('--timings', 'print the duration of each prepare stage')
     .option(
@@ -181,7 +186,7 @@ export function createProgram(env: CliEnvironment = {}): Command {
       const start = performance.now();
       await (env.runStryker ?? startStryker)({
         ...loaded.config,
-        configFile: loaded.file,
+        ...(loaded.file === undefined ? {} : { configFile: loaded.file }),
         mutate,
         // The incremental file is for runs over the whole project; a partial run would leave only its own results
         ...(changes === undefined ? {} : { incremental: false }),
@@ -195,7 +200,7 @@ export function createProgram(env: CliEnvironment = {}): Command {
   program
     .command('coverage')
     .description('Line coverage of the ABAP sources by their unit tests, without mutants, as LCOV')
-    .option('-c, --config <file>', 'Stryker config file; default stryker.config.* in the project')
+    .option('-c, --config <file>', 'Stryker config file; default stryker.config.* in the project, if there is one')
     .option('-o, --output <file>', 'LCOV file, relative to the project', 'reports/coverage/lcov.info')
     .option('--no-html', 'no HTML report (default: folder html next to the LCOV file)')
     .action(async (options: ConfigOption & { output: string; html: boolean }) => {
@@ -225,7 +230,7 @@ export function createProgram(env: CliEnvironment = {}): Command {
     .command('explain')
     .description('Show a mutant of the last prepare: the change, its status and the tests that cover it')
     .argument('<id>', 'mutant ID or its start, as the reports show it')
-    .option('-c, --config <file>', 'Stryker config file; default stryker.config.* in the project')
+    .option('-c, --config <file>', 'Stryker config file; default stryker.config.* in the project, if there is one')
     .action(async (id: string, options: ConfigOption) => {
       const { config } = await loadConfig(cwd(), options.config);
       const reportFile = (config as { abapJsonReporter?: { fileName?: string } }).abapJsonReporter?.fileName;
@@ -243,7 +248,7 @@ export function createProgram(env: CliEnvironment = {}): Command {
     .description(
       'List the mutants the tests did not detect, from the ABAP JSON report of the last run: the change and the tests that cover it',
     )
-    .option('-c, --config <file>', 'Stryker config file; default stryker.config.* in the project')
+    .option('-c, --config <file>', 'Stryker config file; default stryker.config.* in the project, if there is one')
     .option('-r, --report <file>', 'ABAP JSON report; default abapJsonReporter.fileName of the config')
     .option('--status <statuses>', `statuses to list, comma separated; default ${UNDETECTED.join(',')}`)
     .option('--json', 'print JSON (for scripts and AI assistants)')
