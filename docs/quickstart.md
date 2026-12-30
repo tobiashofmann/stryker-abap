@@ -12,18 +12,26 @@ stryker-abap checks whether the ABAP Unit tests of a project notice faults in th
 
 ```sh
 npm init -y
-npm i -D -E @abap/stryker-cli @abap/stryker-config
+npm i -D -E @abap/stryker-cli
 ```
 
-## 2. Configure
+## 2. Configure (optional)
 
-`stryker.config.mjs` in the project folder:
+Without a config file, stryker-abap mutates all ABAP code in the folder `src`, with the default settings. If that fits, go on with step 3.
+
+For other folders or settings, install the package for the configuration:
+
+```sh
+npm i -D -E @abap/stryker-config
+```
+
+and create `stryker.config.mjs` in the project folder:
 
 ```js
 import { defineAbapConfig } from '@abap/stryker-config';
 
 export default defineAbapConfig({
-  abap: { sourceDirs: ['src'] },
+  abap: { sourceDirs: ['abap'] },
 });
 ```
 

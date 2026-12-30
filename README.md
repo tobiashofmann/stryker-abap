@@ -15,35 +15,35 @@ You need [Node.js](https://nodejs.org/) 24 or later and an abapGit repository wi
 ```text
 my-abap-project/
 ├── .abapgit.xml
-├── src/
-│   ├── zcl_order.clas.abap
-│   └── zcl_order.clas.testclasses.abap
-└── stryker.config.mjs      ← new, see step 2
+└── src/
+    ├── zcl_order.clas.abap
+    └── zcl_order.clas.testclasses.abap
 ```
 
 **1. Install** in the root folder of the repository:
 
 ```sh
 npm init -y
-npm i -D -E @abap/stryker-cli @abap/stryker-config
+npm i -D -E @abap/stryker-cli
 ```
 
-**2. Configure:** create `stryker.config.mjs` next to `src/`. `sourceDirs` names the folders with your ABAP code:
-
-```js
-// stryker.config.mjs
-import { defineAbapConfig } from '@abap/stryker-config';
-
-export default defineAbapConfig({ abap: { sourceDirs: ['src'] } });
-```
-
-**3. Run:**
+**2. Run:**
 
 ```sh
 npx stryker-abap run
 ```
 
-**4. Open the report** `reports/mutation/mutation.html`. It starts with the places where you should do something.
+**3. Open the report** `reports/mutation/mutation.html`. It starts with the places where you should do something.
+
+You need no config file if your ABAP code is in `src/`. For other folders or settings, run
+`npm i -D -E @abap/stryker-config` and create `stryker.config.mjs` in the root folder:
+
+```js
+// stryker.config.mjs
+import { defineAbapConfig } from '@abap/stryker-config';
+
+export default defineAbapConfig({ abap: { sourceDirs: ['abap'] } });
+```
 
 Your ABAP files are not changed. Add the generated folders to `.gitignore`:
 

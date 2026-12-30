@@ -38,16 +38,11 @@ stryker-abap checks whether the ABAP Unit tests of a project notice faults in th
 (mutants) into the code, e.g. `>` → `>=`, and runs the tests against each change. If the tests stay green, the mutant
 has _survived_: a test is missing there, or the place does not matter for the result.
 
-```js
-// stryker.config.mjs
-import { defineAbapConfig } from '@abap/stryker-config';
-
-export default defineAbapConfig({ abap: { sourceDirs: ['src'] } });
-```
-
 ```sh
 npx stryker-abap run
 ```
+
+This needs no config file if the ABAP code is in `src/`; for other settings see the [Quickstart](/quickstart#_2-configure-optional).
 
 The report is then in `reports/mutation/mutation.html`. It starts with the places to check:
 
