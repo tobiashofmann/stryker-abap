@@ -1,7 +1,7 @@
 // Copyright 2026 Tobias Hofmann
 // SPDX-License-Identifier: Apache-2.0
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { Command } from 'commander';
 import { prepareOptionsOf, switchPointFiles } from '@abap/stryker-config';
@@ -21,6 +21,7 @@ import {
   type PrepareOptions,
   type PrepareResult,
 } from '@abap/stryker-pipeline';
+import { DEFAULT_HTML_FILE, DEFAULT_JSON_FILE, type AbapReporterStrykerOptions } from '@abap/stryker-plugin';
 import type { StrykerOptions } from '@stryker-mutator/api/core';
 import { CONFIG_FILES, loadConfig, type LoadedConfig } from './config-file.js';
 import { explainMutant } from './explain.js';
@@ -180,8 +181,16 @@ export function createProgram(env: CliEnvironment = {}): Command {
       const elapsed = await build(options, loaded, changes);
       const mutate = switchPointFiles(loaded.config.abap.workDir, cwd());
       if (mutate.length === 0) {
-        write('stryker-abap: no mutants, nothing to test\n');
-        return;
+        if (changes !== undefined) {
+          write('stryker-abap: no mutants, nothing to test\n');
+          return;
+        }
+        // Not an empty success: a CI run with a wrong source folder would look green
+        removeReports(loaded.config, cwd());
+        throw new Error(
+          `No mutants in ${loaded.config.abap.sourceDirs.join(', ')}, nothing was tested. ` +
+            'Check abap.sourceDirs, mutate and abap.mutators in the Stryker config',
+        );
       }
       const start = performance.now();
       await (env.runStryker ?? startStryker)({
@@ -293,6 +302,19 @@ export function createProgram(env: CliEnvironment = {}): Command {
     });
 
   return program;
+}
+
+/** Removes the ABAP reports of the last run, as the reporters do at the start of the mutation tests. */
+function removeReports(config: Partial<AbapReporterStrykerOptions>, projectDir: string): void {
+  const files = {
+    'abap-html': config.abapHtmlReporter?.fileName ?? DEFAULT_HTML_FILE,
+    'abap-json': config.abapJsonReporter?.fileName ?? DEFAULT_JSON_FILE,
+  };
+  for (const [reporter, file] of Object.entries(files)) {
+    if (config.reporters?.includes(reporter) === true) {
+      rmSync(path.resolve(projectDir, file), { force: true });
+    }
+  }
 }
 
 async function startStryker(options: Partial<StrykerOptions>): Promise<void> {
