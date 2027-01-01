@@ -148,8 +148,8 @@ export async function transpileSkippingBroken(
 ): Promise<SkippedObject[]> {
   const own = new Set<string>();
   for (const dir of ownDirs) {
-    for (const file of await readdir(dir, { recursive: true })) {
-      own.add(objectKeyOf(file.split(path.sep).join('/')));
+    for (const file of await filesIn(dir)) {
+      own.add(objectKeyOf(file));
     }
   }
   const exclude = [...(options.exclude ?? []), ...(await duplicates(options, ownDirs))];
@@ -192,6 +192,17 @@ export async function transpileSkippingBroken(
   }
 }
 
+/**
+ * The files in a folder and its subfolders, relative to it, with `/`. Without the folders themselves: one named `abap`
+ * is not the type group `abap.type.abap`, and one named `zcl_x` not the class.
+ */
+async function filesIn(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { recursive: true, withFileTypes: true });
+  return entries
+    .filter((entry) => !entry.isDirectory())
+    .map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'));
+}
+
 /** Matches the files of an object in an input folder. */
 function objectPattern(dir: string, key: string): string {
   return `^${escapeRegExp(dir.split(path.sep).join('/'))}/(.*/)?${escapeRegExp(key)}\\.[^/]*$`;
@@ -204,7 +215,7 @@ function objectPattern(dir: string, key: string): string {
 async function duplicates(options: TranspileOptions, ownDirs: readonly string[]): Promise<string[]> {
   const excluded = (options.exclude ?? []).map((pattern) => new RegExp(pattern, 'i'));
   const keysOf = async (dir: string) => {
-    const files = (await readdir(dir, { recursive: true })).map((file) => file.split(path.sep).join('/'));
+    const files = await filesIn(dir);
     const root = dir.split(path.sep).join('/');
     // The transpiler skips hidden folders, e.g. the cache with open-abap; another input folder in this one counts there
     const inside = options.inputDirs.filter((d) => d.startsWith(dir + path.sep)).map((d) => path.relative(dir, d));
