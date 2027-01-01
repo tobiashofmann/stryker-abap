@@ -72,6 +72,18 @@ describe('pruneIncrementalReport', () => {
     expect(readFileSync(file, 'utf8')).toBe(before);
   });
 
+  it.each(['{"files": {"a.mjs": {"sour', '', 'null', '{}', '{"files": null}'])(
+    'names a damaged file and leaves it alone: %s',
+    async (content) => {
+      const file = path.join(root, 'damaged.json');
+      writeFileSync(file, content);
+      await expect(pruneIncrementalReport(file, new Set())).rejects.toThrow(
+        `The incremental file ${file} is damaged, e.g. by a run that was stopped while writing it. Delete it`,
+      );
+      expect(readFileSync(file, 'utf8')).toBe(content);
+    },
+  );
+
   it('does nothing without an incremental file', async () => {
     expect(await pruneIncrementalReport(path.join(root, 'missing.json'), new Set())).toBe(0);
   });

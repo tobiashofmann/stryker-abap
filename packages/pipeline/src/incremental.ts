@@ -29,13 +29,13 @@ interface IncrementalReport {
  * the old result for the new mutant. This keeps a result only if the ID after its literal still exists, which gives
  * the same rule as Stryker's for JavaScript: a mutant is tested again when its own code changed.
  *
- * Returns the number of results dropped; a missing file drops nothing.
+ * Returns the number of results dropped; a missing file drops nothing, a damaged one throws.
  */
 export async function pruneIncrementalReport(file: string, currentIds: ReadonlySet<string>): Promise<number> {
   if (!existsSync(file)) {
     return 0;
   }
-  const report = JSON.parse(await readFile(file, 'utf8')) as IncrementalReport;
+  const report = parseReport(file, await readFile(file, 'utf8'));
   let dropped = 0;
   for (const entry of Object.values(report.files)) {
     const lines = entry.source.split(/\r?\n/);
@@ -55,4 +55,21 @@ export async function pruneIncrementalReport(file: string, currentIds: ReadonlyS
     await writeFile(file, JSON.stringify(report, null, 2));
   }
   return dropped;
+}
+
+function parseReport(file: string, content: string): IncrementalReport {
+  let cause: unknown;
+  try {
+    const report = JSON.parse(content) as Partial<IncrementalReport> | null;
+    if (typeof report?.files === 'object' && report.files !== null) {
+      return report as IncrementalReport;
+    }
+  } catch (error) {
+    cause = error;
+  }
+  throw new Error(
+    `The incremental file ${file} is damaged, e.g. by a run that was stopped while writing it. ` +
+      'Delete it: the next run tests all mutants again and writes a new one',
+    { cause },
+  );
 }
