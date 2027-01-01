@@ -4,7 +4,12 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { defineAbapConfig, type AbapStrykerConfig, type ResolvedAbapStrykerConfig } from '@abap/stryker-config';
+import {
+  defineAbapConfig,
+  isResolvedAbapConfig,
+  type AbapStrykerConfig,
+  type ResolvedAbapStrykerConfig,
+} from '@abap/stryker-config';
 
 /** Config files Stryker looks for, in its order. */
 export const CONFIG_FILES = [
@@ -50,7 +55,10 @@ export async function loadConfig(projectDir: string, file?: string): Promise<Loa
   if (typeof content !== 'object' || content === null) {
     throw new Error(`${absolute} has no default export with the Stryker options`);
   }
-  return { file: absolute, config: isResolved(content) ? content : defineAbapConfig(content as AbapStrykerConfig) };
+  return {
+    file: absolute,
+    config: isResolvedAbapConfig(content) ? content : defineAbapConfig(content as AbapStrykerConfig),
+  };
 }
 
 function defaultConfig(projectDir: string): ResolvedAbapStrykerConfig {
@@ -64,9 +72,4 @@ function defaultConfig(projectDir: string): ResolvedAbapStrykerConfig {
     );
   }
   return config;
-}
-
-function isResolved(config: object): config is ResolvedAbapStrykerConfig {
-  const abap = (config as { abap?: { workDir?: unknown } }).abap;
-  return typeof abap?.workDir === 'string' && (config as { testRunner?: unknown }).testRunner !== undefined;
 }
