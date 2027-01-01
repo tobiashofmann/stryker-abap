@@ -301,6 +301,30 @@ describe('abap-* reporters', () => {
     }
   });
 
+  it('leaves no unhandled rejection when Stryker calls wrapUp later, as with incremental', async () => {
+    const unhandled: unknown[] = [];
+    const listener = (reason: unknown) => unhandled.push(reason);
+    const others = process.listeners('unhandledRejection');
+    const exitCode = process.exitCode;
+    process.removeAllListeners('unhandledRejection').on('unhandledRejection', listener);
+    try {
+      const fileName = path.join(project, 'late.json');
+      const reporter = new AbapJsonReporter(options({ abapJsonReporter: { fileName } }), log);
+      const broken = report();
+      broken.files['.stryker-abap/output/project/zcl_x.clas.mjs']!.mutants.pop();
+      reporter.onMutationTestReportReady(broken);
+      await abapReportOf(broken, options()).catch(() => undefined);
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(unhandled).toEqual([]);
+      await expect(reporter.wrapUp()).rejects.toThrow('1 switch points without a result');
+      expect(process.exitCode).toBe(1);
+    } finally {
+      process.exitCode = exitCode;
+      process.off('unhandledRejection', listener);
+      others.forEach((other) => process.on('unhandledRejection', other));
+    }
+  });
+
   it('removes the HTML report of the last run at the start of the mutation tests', () => {
     const fileName = path.join(project, 'old.html');
     writeFileSync(fileName, '<html></html>');

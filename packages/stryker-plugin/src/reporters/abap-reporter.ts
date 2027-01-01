@@ -97,6 +97,9 @@ export abstract class AbapReporter implements Reporter {
 
   onMutationTestReportReady(report: Readonly<schema.MutationTestResult>): void {
     this.work = abapReportOf(report, this.options).then((abap) => this.report(abap));
+    // wrapUp reports the error. With `incremental`, Stryker writes its incremental file before it calls wrapUp, and
+    // Node.js would end the process for a rejection nobody has handled by then
+    this.work.catch(() => undefined);
   }
 
   async wrapUp(): Promise<void> {
