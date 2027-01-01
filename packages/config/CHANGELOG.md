@@ -1,5 +1,21 @@
 # @abap/stryker-config
 
+## 0.2.1
+
+### Patch Changes
+
+- 6f41831: A config without `defineAbapConfig` that sets `testRunner` and `abap.workDir` itself gets the defaults and is checked
+  like any other.
+- Updated dependencies [13701ea]
+- Updated dependencies [f9aa8e4]
+- Updated dependencies [77fedc3]
+- Updated dependencies [c2fa65b]
+- Updated dependencies [47e1c0a]
+- Updated dependencies [96e95a5]
+  - @abap/stryker-pipeline@0.2.1
+  - @abap/stryker-plugin@0.2.1
+  - @abap/stryker-engine@0.2.1
+
 ## 0.2.0
 
 ### Patch Changes
