@@ -44,7 +44,7 @@ import {
 } from '@abap/stryker-engine';
 import { downport, type DownportOptions } from './downport.js';
 import { absoluteOpenAbap, ensureOpenAbap, type OpenAbapOptions } from './open-abap.js';
-import { installedVersion, runtimeWarning } from './runtime-version.js';
+import { installedVersion, runtimeWarning, usedRuntime } from './runtime-version.js';
 import {
   CACHE_FILE,
   cacheKey,
@@ -235,7 +235,7 @@ export async function prepare(options: PrepareOptions): Promise<PrepareResult> {
   const project = AbapProject.fromFiles(files, versionOf(options));
   lap('load and parse');
   const warnings: string[] = [];
-  const otherRuntime = runtimeWarning(outputDir, ownDir);
+  const otherRuntime = runtimeWarning(outputDir);
   if (otherRuntime !== undefined) {
     warnings.push(otherRuntime);
   }
@@ -430,7 +430,7 @@ async function cacheInputs(
         core: installedVersion(ENGINE_DIR, '@abaplint/core'),
         cli: installedVersion(dirs.ownDir, '@abaplint/cli'),
         transpiler: installedVersion(dirs.ownDir, '@abaplint/transpiler-cli'),
-        runtime: installedVersion(dirs.outputDir, '@abaplint/runtime'),
+        runtime: usedRuntime(dirs.outputDir),
       },
     },
     folders: [

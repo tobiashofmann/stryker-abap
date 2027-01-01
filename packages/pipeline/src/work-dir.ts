@@ -97,7 +97,7 @@ function contains(outer: string, inner: string): boolean {
 }
 
 /** The path with symbolic links and letter case resolved, as far as it exists. */
-function realPath(target: string): string {
+export function realPath(target: string): string {
   const absolute = path.resolve(target);
   try {
     return realpathSync.native(absolute);
