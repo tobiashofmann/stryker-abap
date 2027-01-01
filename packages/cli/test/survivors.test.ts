@@ -126,6 +126,16 @@ describe('stryker-abap survivors', () => {
     expect(list.survivors[0]!.mutated).toEqual(['']);
   });
 
+  it('takes statuses in any case and rejects unknown ones instead of listing nothing', () => {
+    const list = (statuses: string[]) =>
+      listSurvivors({ projectDir: project(), statuses }).survivors.map((s) => s.status);
+    expect(list(['survived', 'NOCOVERAGE'])).toEqual(['Survived', 'NoCoverage']);
+    expect(() => list(['Survived', 'alive', 'dead'])).toThrow(
+      'Unknown mutant status: alive, dead. Possible: Killed, Survived, NoCoverage,',
+    );
+    expect(() => list([])).toThrow('No mutant status given. Possible: Killed,');
+  });
+
   it('explains how to get a report when there is none', () => {
     expect(() => listSurvivors({ projectDir: project(null) })).toThrow(
       /reports\/mutation\/mutation\.json not found: run "stryker-abap run" with the reporter "abap-json" first/,
