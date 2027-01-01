@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -176,11 +176,25 @@ describe('stryker-abap run', () => {
     expect(out).toMatch(/\nstryker-abap: prepare \d+\.\d+ s, Stryker \d+\.\d+ s, total \d+\.\d+ s\n$/);
   });
 
-  it('does not start Stryker without mutants', async () => {
-    const dir = projectWith({ 'stryker.config.json': JSON_CONFIG });
-    const { out, stryker } = await cli(dir, ['run'], []);
-    expect(stryker).toEqual([]);
-    expect(out).toContain('no mutants, nothing to test');
+  it('fails without mutants and removes the reports of the last run', async () => {
+    const html = 'reports/mutation/mutation.html';
+    const dir = projectWith({
+      'stryker.config.json': JSON.stringify({
+        ...(JSON.parse(JSON_CONFIG) as object),
+        abapJsonReporter: { fileName: 'out/abap.json' },
+      }),
+      'out/abap.json': '{}',
+      [html]: '',
+    });
+    await expect(cli(dir, ['run'], [])).rejects.toThrow('No mutants in src, nothing was tested. Check abap.sourceDirs');
+    expect([html, 'out/abap.json'].filter((file) => existsSync(path.join(dir, file)))).toEqual([]);
+  });
+
+  it('leaves the files of reporters that are not enabled alone', async () => {
+    const html = 'reports/mutation/mutation.html';
+    const dir = projectWith({ 'stryker.config.json': JSON.stringify({ reporters: ['html'] }), [html]: '' });
+    await expect(cli(dir, ['run'], [])).rejects.toThrow('No mutants in src');
+    expect(existsSync(path.join(dir, html))).toBe(true);
   });
 
   it('takes a config file written with defineAbapConfig as it is', async () => {
@@ -255,6 +269,14 @@ describe('stryker-abap run --since', () => {
     expect(prepared[0]!.changes).toEqual(new Map([['src/zcl_x.clas.abap', [{ first: 1, last: 1 }]]]));
     expect(prepared[0]!.mutate).toEqual(['src/**/*.clas.abap']);
     expect(stryker[0]).toMatchObject({ incremental: false });
+  });
+
+  it('succeeds when the changes have no mutants', async () => {
+    const dir = repository();
+    writeFileSync(path.join(dir, 'src/zcl_x.clas.abap'), 'b\n');
+    const { out, stryker } = await cli(dir, ['run', '--since', 'main'], []);
+    expect(stryker).toEqual([]);
+    expect(out).toContain('no mutants, nothing to test');
   });
 
   it('builds nothing without ABAP changes', async () => {
