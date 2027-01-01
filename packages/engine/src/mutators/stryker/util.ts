@@ -110,13 +110,17 @@ export function callName(call: Nodes.ExpressionNode): string {
   return call.findDirectExpression(Expressions.MethodName)?.getFirstToken().getStr().toUpperCase() ?? '';
 }
 
-/** The source passed to the named parameter of a call (`val = x`), or the only positional argument for `val`. */
+/**
+ * The source passed to the named parameter of a call (`val = x`), or the only positional argument for `val`. Parameters
+ * of calls nested in the arguments (`condense( substring( val = x … ) )`) are not those of this call.
+ */
 export function callArgument(call: Nodes.ExpressionNode, parameter: string): Nodes.ExpressionNode | undefined {
   const param = call.findDirectExpression(Expressions.MethodCallParam);
   if (param === undefined) {
     return undefined;
   }
-  for (const p of param.findAllExpressions(Expressions.ParameterS)) {
+  const named = param.findDirectExpression(Expressions.ParameterListS);
+  for (const p of named?.findDirectExpressions(Expressions.ParameterS) ?? []) {
     const name = p.findDirectExpression(Expressions.ParameterName)?.getFirstToken().getStr().toUpperCase();
     if (name === parameter.toUpperCase()) {
       return p.findDirectExpression(Expressions.Source);
