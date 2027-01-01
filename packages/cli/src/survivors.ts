@@ -9,6 +9,18 @@ import type { schema } from '@stryker-mutator/api/core';
 /** Statuses of mutants the tests did not detect. */
 export const UNDETECTED: readonly schema.MutantStatus[] = ['Survived', 'NoCoverage'];
 
+/** All statuses a mutant can have in the report. */
+const STATUSES: readonly schema.MutantStatus[] = [
+  'Killed',
+  'Survived',
+  'NoCoverage',
+  'Timeout',
+  'CompileError',
+  'RuntimeError',
+  'Ignored',
+  'Pending',
+];
+
 /** A test that covers a mutant, with its place in the test class. */
 export interface SurvivorTest {
   readonly id: string;
@@ -49,7 +61,7 @@ export interface SurvivorsInput {
   readonly projectDir: string;
   /** ABAP report of `abap-json`; default {@link DEFAULT_JSON_FILE} */
   readonly reportFile?: string;
-  /** Statuses to list; default {@link UNDETECTED} */
+  /** Statuses to list, upper or lower case; default {@link UNDETECTED}. An unknown one throws */
   readonly statuses?: readonly string[];
 }
 
@@ -59,6 +71,7 @@ export interface SurvivorsInput {
  * report from CI.
  */
 export function listSurvivors(input: SurvivorsInput): SurvivorList {
+  const statuses = new Set(input.statuses === undefined ? UNDETECTED : parseStatuses(input.statuses));
   const reportFile = path.resolve(input.projectDir, input.reportFile ?? DEFAULT_JSON_FILE);
   if (!existsSync(reportFile)) {
     throw new Error(
@@ -66,7 +79,6 @@ export function listSurvivors(input: SurvivorsInput): SurvivorList {
     );
   }
   const report = JSON.parse(readFileSync(reportFile, 'utf8')) as schema.MutationTestResult;
-  const statuses = new Set(input.statuses ?? UNDETECTED);
   const tests = new Map<string, SurvivorTest>();
   for (const [file, result] of Object.entries(report.testFiles ?? {})) {
     for (const t of result.tests) {
@@ -119,6 +131,19 @@ export function listSurvivors(input: SurvivorsInput): SurvivorList {
     },
     survivors,
   };
+}
+
+/** The statuses as the report writes them; throws if one does not exist or there is none. */
+function parseStatuses(names: readonly string[]): schema.MutantStatus[] {
+  const find = (name: string) => STATUSES.find((s) => s.toLowerCase() === name.toLowerCase());
+  const unknown = names.filter((name) => find(name) === undefined);
+  if (unknown.length > 0 || names.length === 0) {
+    throw new Error(
+      `${names.length === 0 ? 'No mutant status given' : `Unknown mutant status: ${unknown.join(', ')}`}. ` +
+        `Possible: ${STATUSES.join(', ')}`,
+    );
+  }
+  return names.flatMap((name) => find(name) ?? []);
 }
 
 /** The list for the console: one block per mutant, as `abap-clear-text` shows them, with the covering tests. */
