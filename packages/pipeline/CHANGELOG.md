@@ -1,5 +1,19 @@
 # @abap/stryker-pipeline
 
+## 0.2.1
+
+### Patch Changes
+
+- 13701ea: A damaged incremental file is reported with its name and what to do, instead of a `SyntaxError` with a stack trace.
+- f9aa8e4: A source folder can have the name of an object, e.g. `abap`. Before, the build failed with `ABAP_TYPEKIND not found`,
+  because the type group `ABAP` of open-abap was left out.
+- 47e1c0a: `npx stryker-abap` works in a project that has not installed `@abaplint/runtime`: the transpiled code then uses the
+  copy that comes with stryker-abap. Before, `prepare`, `run` and `coverage` stopped with `Cannot find module`.
+- 96e95a5: A relative `abap.openAbap.dir` is resolved against the project. Before, the classes in it were not found.
+- Updated dependencies [c2fa65b]
+  - @abap/stryker-engine@0.2.1
+  - @abap/stryker-abap-lib@0.2.1
+
 ## 0.2.0
 
 ### Patch Changes

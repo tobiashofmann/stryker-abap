@@ -1,5 +1,14 @@
 # stryker-abap
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [fbc347a]
+- Updated dependencies [6f41831]
+- Updated dependencies [43492a7]
+  - @abap/stryker-cli@0.2.1
+
 ## 0.2.0
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @abap/stryker-plugin
 
+## 0.2.1
+
+### Patch Changes
+
+- 77fedc3: With `incremental`, a report that does not match `mapping.json` no longer ends Stryker with an unhandled rejection
+  before it has written its incremental file.
+- Updated dependencies [c2fa65b]
+  - @abap/stryker-engine@0.2.1
+
 ## 0.2.0
 
 ### Patch Changes
