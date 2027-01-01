@@ -109,4 +109,27 @@ describe('prepare and lineCoverage', () => {
     write('html/prettify.js');
     expect(() => checkHtmlDir(at('html'))).not.toThrow();
   });
+
+  it('refuse when an open-abap checkout, relative to the project, is in a folder to delete', async () => {
+    write('w/output/open-abap/src/zcl_dep.clas.abap');
+    const own = { projectDir, sourceDirs: ['src'], outDir: 'w', openAbap: { dir: 'w/output/open-abap' } };
+    await expect(prepare(own)).rejects.toThrow(/folder "output" deleted, which contains the input/);
+    await expect(lineCoverage(own)).rejects.toThrow(/folder "output" deleted, which contains the input/);
+    expect(readFileSync(at('w/output/open-abap/src/zcl_dep.clas.abap'), 'utf8')).toBe('mine');
+  });
+
+  it('find an open-abap checkout relative to the project, not to the current folder', async () => {
+    const abapClass = (name: string, body: string) =>
+      `CLASS ${name} DEFINITION PUBLIC.\n  PUBLIC SECTION.\n    CLASS-METHODS run RETURNING VALUE(rv) TYPE i.\n` +
+      `ENDCLASS.\nCLASS ${name} IMPLEMENTATION.\n  METHOD run.\n    ${body}\n  ENDMETHOD.\nENDCLASS.\n`;
+    write('src/zcl_x.clas.abap', abapClass('zcl_x', 'rv = zcl_dep=>run( ).'));
+    write('tools/open-abap/src/zcl_dep.clas.abap', abapClass('zcl_dep', 'rv = 1.'));
+    const own = { projectDir, sourceDirs: ['src'], openAbap: { dir: 'tools/open-abap' } };
+    const { mapping, warnings } = await prepare(own);
+    expect(warnings).toEqual([]);
+    expect(mapping.mutants.length).toBeGreaterThan(0);
+    const coverage = await lineCoverage({ ...own, htmlDir: false });
+    expect(coverage.skipped).toEqual([]);
+    expect(coverage.files.map((f) => f.file)).toEqual(['src/zcl_x.clas.abap']);
+  });
 });

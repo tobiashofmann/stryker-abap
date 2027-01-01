@@ -9,7 +9,7 @@ import { AbapProject, loadAbapGitFiles, type AbapSourceFile, type AbapVersion } 
 import libCoverage from 'istanbul-lib-coverage';
 import libReport from 'istanbul-lib-report';
 import reports from 'istanbul-reports';
-import { ensureOpenAbap, type OpenAbapOptions } from './open-abap.js';
+import { absoluteOpenAbap, ensureOpenAbap, type OpenAbapOptions } from './open-abap.js';
 import { DEFAULT_OUT_DIR, objectNameOf } from './prepare.js';
 import { runNode, tail } from './run-node.js';
 import { decodeMappings } from './source-map.js';
@@ -135,13 +135,14 @@ export async function lineCoverage(options: LineCoverageOptions): Promise<LineCo
   if (htmlDir !== undefined) {
     checkHtmlDir(htmlDir);
   }
+  const openAbapOptions = absoluteOpenAbap(options.openAbap, projectDir);
   await claimWorkDir({
     projectDir,
     outDir,
     inputDirs: [...sourceDirs, ...dependencyDirs],
-    others: [cacheDir, ...openAbapDir(options.openAbap), ...(setup === undefined ? [] : [setup.filename])],
+    others: [cacheDir, ...openAbapDir(openAbapOptions), ...(setup === undefined ? [] : [setup.filename])],
   });
-  const openAbap = options.openAbap === false ? [] : [await ensureOpenAbap(options.openAbap ?? {}, cacheDir)];
+  const openAbap = openAbapOptions === false ? [] : [await ensureOpenAbap(openAbapOptions ?? {}, cacheDir)];
 
   await rm(coverageDir, { recursive: true, force: true });
   await mkdir(outputDir, { recursive: true });

@@ -43,7 +43,7 @@ ABAP options of stryker-abap (defineAbapConfig, stryker-abap prepare/run).
 | `abap.setup` | object | – | Module the test run calls first, e.g. to connect a database for Open SQL |
 | `abap.setup.filename` (required) | string | – | Module file, relative to the project |
 | `abap.setup.preFunction` (required) | string | – | Exported function the test run calls before the tests |
-| `abap.openAbap` | `false` \| object | – | open-abap (standard classes for the transpiler): `{ dir }` own checkout, `{ url }` mirror, `{ commit }`, `false` without; default cloned from GitHub into `workDir/cache` |
+| `abap.openAbap` | `false` \| object | – | open-abap (standard classes for the transpiler): `{ dir }` own checkout (relative to the project), `{ url }` mirror, `{ commit }`, `false` without; default cloned from GitHub into `workDir/cache` |
 | `abap.authorityCheck` | boolean | – | Check authorizations: `AUTHORITY-CHECK` fails unless the test grants the authorization; default `false` (every check passes) |
 | `abap.customRules` | string[] | – | Files with declarative rules (stryker-abap.rules.json), relative to the project |
 | `abap.mutatorPlugins` | string[] | – | Globs of modules with own mutators (defineAbapMutator), relative to the project |

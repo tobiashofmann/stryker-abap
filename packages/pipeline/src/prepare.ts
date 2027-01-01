@@ -43,7 +43,7 @@ import {
   type TestList,
 } from '@abap/stryker-engine';
 import { downport, type DownportOptions } from './downport.js';
-import { ensureOpenAbap, type OpenAbapOptions } from './open-abap.js';
+import { absoluteOpenAbap, ensureOpenAbap, type OpenAbapOptions } from './open-abap.js';
 import { installedVersion, runtimeWarning } from './runtime-version.js';
 import {
   CACHE_FILE,
@@ -192,13 +192,14 @@ export async function prepare(options: PrepareOptions): Promise<PrepareResult> {
     options.setup === undefined
       ? own.setup
       : { ...options.setup, filename: path.resolve(projectDir, options.setup.filename) };
+  const openAbapOptions = absoluteOpenAbap(options.openAbap, projectDir);
   await claimWorkDir({
     projectDir,
     outDir,
     inputDirs: [...options.sourceDirs.map((d) => path.resolve(projectDir, d)), ...dependencyDirs],
-    others: [cacheDir, ...openAbapDir(options.openAbap), ...(setup === undefined ? [] : [setup.filename])],
+    others: [cacheDir, ...openAbapDir(openAbapOptions), ...(setup === undefined ? [] : [setup.filename])],
   });
-  const openAbap = options.openAbap === false ? [] : [await ensureOpenAbap(options.openAbap ?? {}, cacheDir)];
+  const openAbap = openAbapOptions === false ? [] : [await ensureOpenAbap(openAbapOptions ?? {}, cacheDir)];
   const ownDir = path.dirname(fileURLToPath(import.meta.url));
   lap('open-abap');
 
