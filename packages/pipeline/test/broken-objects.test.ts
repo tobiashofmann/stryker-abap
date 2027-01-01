@@ -167,6 +167,20 @@ describe('an object that several folders have', () => {
     expect(objects(files)).toContain('src/zcl_own.clas.abap');
   });
 
+  it(
+    'is not hidden by folders with its name, like src/abap of open-abap the type group ABAP',
+    { timeout: 60_000 },
+    async () => {
+      const options = project({
+        'src/zcl_dep/zcl_x.clas.abap': cls('zcl_x', 'i', 'zcl_dep=>run( 1 ).'),
+        'deps/zcl_dep/zcl_dep.clas.abap': cls('zcl_dep'),
+      });
+      const result = await prepare({ ...options, dependencyDirs: ['deps'] });
+      expect(result.warnings).toEqual([]);
+      expect(objects(result.mapping.mutants)).toEqual(['src/zcl_dep/zcl_x.clas.abap']);
+    },
+  );
+
   it('comes from the project, then from the dependencies, never mixed', { timeout: 60_000 }, async () => {
     const tests = (name: string) => `CLASS ${name} DEFINITION FOR TESTING RISK LEVEL HARMLESS DURATION SHORT.
   PRIVATE SECTION.
