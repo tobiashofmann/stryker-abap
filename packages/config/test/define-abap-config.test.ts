@@ -10,6 +10,7 @@ import {
   DEFAULT_WORK_DIR,
   STRYKER_JS_MUTATORS_EXCEPT_BOOLEAN_LITERAL,
   defineAbapConfig,
+  isResolvedAbapConfig,
   prepareOptionsOf,
   switchPointFiles,
 } from '@abap/stryker-config';
@@ -79,6 +80,22 @@ describe('defineAbapConfig', () => {
       '.stryker-abap/abap',
       '.stryker-abap/coverage',
     ]);
+  });
+
+  it('recognizes its own result, also as a changed or serialized copy, and nothing else', () => {
+    const config = defineAbapConfig({ ignorers: ['other'], abap: { workDir: 'w' } });
+    expect(isResolvedAbapConfig(config)).toBe(true);
+    expect(isResolvedAbapConfig({ ...config, concurrency: 2 })).toBe(true);
+    expect(isResolvedAbapConfig({ ...config, abapUnit: { authorityCheck: true }, ignorers: [] })).toBe(true);
+    expect(isResolvedAbapConfig({ ...config, abap: { ...config.abap, mutators: { include: ['*'] } } })).toBe(true);
+    expect(isResolvedAbapConfig(JSON.parse(JSON.stringify(config)) as object)).toBe(true);
+    for (const plain of [
+      {},
+      { testRunner: 'abap-unit', abap: { workDir: 'w', sourceDirs: ['src'] } },
+      { testRunner: 'abap-unit', abapUnit: { outDir: 'w' }, ignorers: ['abap-markers'], abap: { workDir: 'w' } },
+    ]) {
+      expect(isResolvedAbapConfig(plain)).toBe(false);
+    }
   });
 
   it('mutates the transpiled files with switch points of the last prepare', () => {

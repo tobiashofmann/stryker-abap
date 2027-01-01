@@ -154,6 +154,26 @@ export function defineAbapConfig(config: AbapStrykerConfig = {}): ResolvedAbapSt
   };
 }
 
+/**
+ * Whether the config comes from {@link defineAbapConfig}, also if it was changed or copied afterwards. A hand-written
+ * config can set `testRunner` or `abap.workDir` and still needs to be resolved and checked. Decided by Stryker's JS
+ * mutators in `mutator.excludedMutations`: resolving such a config again would switch off the ABAP mutators of the same
+ * names and take the transpiled files in `mutate` for ABAP globs.
+ */
+export function isResolvedAbapConfig(config: object): config is ResolvedAbapStrykerConfig {
+  const { abap, mutator } = config as {
+    abap?: { workDir?: unknown; sourceDirs?: unknown };
+    mutator?: { excludedMutations?: unknown };
+  };
+  const excluded = mutator?.excludedMutations;
+  return (
+    typeof abap?.workDir === 'string' &&
+    Array.isArray(abap.sourceDirs) &&
+    Array.isArray(excluded) &&
+    STRYKER_JS_MUTATORS_EXCEPT_BOOLEAN_LITERAL.every((name) => excluded.includes(name))
+  );
+}
+
 /** Absolute path of `@abap/stryker-plugin`: users install `@abap/stryker-cli`, the plugin comes as its dependency. */
 const PLUGIN_PATH = fileURLToPath(import.meta.resolve('@abap/stryker-plugin'));
 

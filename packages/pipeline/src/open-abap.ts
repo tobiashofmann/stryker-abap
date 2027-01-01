@@ -21,7 +21,10 @@ export const OPEN_ABAP_COMMIT = '73e0289030c33db171ef4f5b038d8251eb26d5ed';
 const COMMIT_FILE = '.stryker-abap-commit';
 
 export interface OpenAbapOptions {
-  /** An existing open-abap checkout to use as is; nothing is fetched. Its `src` folder is transpiled */
+  /**
+   * An existing open-abap checkout to use as is, relative to the project; nothing is fetched. Its `src` folder is
+   * transpiled
+   */
   readonly dir?: string;
   /** Repository to clone; default {@link OPEN_ABAP_URL} (a mirror or a local path work too) */
   readonly url?: string;
@@ -32,7 +35,20 @@ export interface OpenAbapOptions {
 const execFileAsync = promisify(execFile);
 
 /**
- * Returns the `src` folder of open-abap. With `dir` it uses that checkout; otherwise it clones the pinned commit into
+ * The options with an absolute `dir`, resolved against the project like every other path of the config: the transpiler
+ * runs in another folder, and the check of the output folder must see the folder that is read.
+ */
+export function absoluteOpenAbap(
+  options: OpenAbapOptions | false | undefined,
+  projectDir: string,
+): OpenAbapOptions | false | undefined {
+  return options === false || options?.dir === undefined
+    ? options
+    : { ...options, dir: path.resolve(projectDir, options.dir) };
+}
+
+/**
+ * Returns the `src` folder of open-abap. With `dir` (absolute, see {@link absoluteOpenAbap}) it uses that checkout; otherwise it clones the pinned commit into
  * `<cacheDir>/open-abap-<commit>` on the first run and reuses the clone afterwards.
  */
 export async function ensureOpenAbap(options: OpenAbapOptions, cacheDir: string): Promise<string> {

@@ -10,6 +10,7 @@ import { TEST_LIST_VERSION, type MutantMapping } from '@abap/stryker-engine';
 import type { PrepareOptions, PrepareResult } from '@abap/stryker-pipeline';
 import type { StrykerOptions } from '@stryker-mutator/api/core';
 import { createProgram, loadConfig } from '@abap/stryker-cli';
+import { defineAbapConfig } from '@abap/stryker-config';
 
 const root = mkdtempSync(path.join(tmpdir(), 'stryker-abap-cli-'));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
@@ -198,13 +199,31 @@ describe('stryker-abap run', () => {
   });
 
   it('takes a config file written with defineAbapConfig as it is', async () => {
-    const dir = projectWith({
-      'custom.mjs': `export default { testRunner: 'abap-unit', abap: { workDir: 'w', sourceDirs: ['abap'], mutators: {} } };`,
-    });
+    const resolved = defineAbapConfig({ mutate: ['abap/a/**'], abap: { workDir: 'w', sourceDirs: ['abap'] } });
+    const dir = projectWith({ 'custom.mjs': `export default ${JSON.stringify({ ...resolved, concurrency: 3 })};` });
     const loaded = await loadConfig(dir, 'custom.mjs');
-    expect(loaded.config.abap).toEqual({ workDir: 'w', sourceDirs: ['abap'], mutators: {} });
+    expect(loaded.config).toEqual({ ...resolved, concurrency: 3 });
     const { prepared } = await cli(dir, ['prepare', '-c', 'custom.mjs']);
-    expect(prepared[0]).toMatchObject({ outDir: 'w', sourceDirs: ['abap'] });
+    expect(prepared[0]).toMatchObject({ outDir: 'w', sourceDirs: ['abap'], mutate: ['abap/a/**'] });
+  });
+
+  it('does not resolve a result of defineAbapConfig again that was changed afterwards', async () => {
+    const changed = { ...defineAbapConfig({ mutate: ['src/a/**'] }), abapUnit: { authorityCheck: true } };
+    const dir = projectWith({ 'stryker.config.json': JSON.stringify(changed) });
+    const { config } = await loadConfig(dir);
+    expect(config.abap.mutate).toEqual(['src/a/**']);
+    expect(config.abap.mutators).toEqual({ exclude: [] });
+  });
+
+  it('resolves and checks a plain config that sets testRunner and abap.workDir itself', async () => {
+    const plain = (abap: object) =>
+      projectWith({ 'stryker.config.json': JSON.stringify({ testRunner: 'abap-unit', abap }) });
+    const { prepared, stryker } = await cli(plain({ workDir: '.out' }), ['run']);
+    expect(prepared[0]).toMatchObject({ outDir: '.out', sourceDirs: ['src'], mutators: { exclude: [] } });
+    expect(stryker[0]).toMatchObject({ abapUnit: { outDir: '.out' }, ignorers: ['abap-markers'] });
+    await expect(cli(plain({ workDir: '.out', sourceDirs: ['src'], mutator: {} }), ['prepare'])).rejects.toThrow(
+      /Invalid stryker-abap config:\n.*mutator/,
+    );
   });
 });
 

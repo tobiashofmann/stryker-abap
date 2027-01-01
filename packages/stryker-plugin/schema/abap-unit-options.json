@@ -145,7 +145,7 @@
           "additionalProperties": false
         },
         "openAbap": {
-          "description": "open-abap (standard classes for the transpiler): `{ dir }` own checkout, `{ url }` mirror, `{ commit }`, `false` without; default cloned from GitHub into `workDir/cache`",
+          "description": "open-abap (standard classes for the transpiler): `{ dir }` own checkout (relative to the project), `{ url }` mirror, `{ commit }`, `false` without; default cloned from GitHub into `workDir/cache`",
           "oneOf": [
             {
               "const": false

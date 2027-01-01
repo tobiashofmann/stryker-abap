@@ -67,9 +67,9 @@ export async function claimWorkDir(check: WorkDirCheck): Promise<void> {
   );
 }
 
-/** The user's own open-abap checkout, if one is configured. */
+/** The user's own open-abap checkout, if one is configured; `dir` is absolute already. */
 export function openAbapDir(options: OpenAbapOptions | false | undefined): string[] {
-  return options === false || options?.dir === undefined ? [] : [path.resolve(options.dir)];
+  return options === false || options?.dir === undefined ? [] : [options.dir];
 }
 
 /** Marked as output folder, or recognizable as one from before the marker file existed. */
@@ -97,7 +97,7 @@ function contains(outer: string, inner: string): boolean {
 }
 
 /** The path with symbolic links and letter case resolved, as far as it exists. */
-function realPath(target: string): string {
+export function realPath(target: string): string {
   const absolute = path.resolve(target);
   try {
     return realpathSync.native(absolute);

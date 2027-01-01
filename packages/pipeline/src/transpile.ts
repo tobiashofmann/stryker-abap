@@ -5,6 +5,7 @@ import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { runNode, tail } from './run-node.js';
+import { linkRuntime } from './runtime-version.js';
 import type { SkippedTest } from './transpile-config.js';
 
 const require = createRequire(import.meta.url);
@@ -63,6 +64,7 @@ export function transpilerCli(): string {
 
 /**
  * Transpiles ABAP to JavaScript with `@abaplint/transpiler-cli`, including the unit test runner (`index.mjs`).
+ * The result runs in any project ({@link linkRuntime}).
  */
 export async function transpile(options: TranspileOptions): Promise<void> {
   const posix = (p: string) => p.split(path.sep).join('/');
@@ -98,6 +100,7 @@ export async function transpile(options: TranspileOptions): Promise<void> {
       transpileIssues(run.output),
     );
   }
+  await linkRuntime(options.outputDir);
 }
 
 /** The issues in the output of the transpiler: `[Error: ]<rule>, <message>, <file>:<line>`, one per line. */

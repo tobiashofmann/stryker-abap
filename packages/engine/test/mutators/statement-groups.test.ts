@@ -233,6 +233,18 @@ describe('additions to other groups', () => {
     expect(branches(`    ${statement}`, group)).not.toEqual([]);
   });
 
+  it.each([
+    ['s = condense( substring( val = s off = 1 ) ).', 'AbapStringFunction', 'CondenseRemoval: %s -> %a'],
+    ['s = condense( val = substring( val = s off = 1 ) ).', 'AbapStringFunction', 'CondenseRemoval: %s -> %a'],
+    ['s = reverse( substring( val = s off = 1 ) ).', 'MethodExpression', 'ReverseRemoval: %s -> %a'],
+    ['a = abs( round( val = b dec = 1 ) ).', 'AbapRounding', 'AbsRemoval: %s -> ( %a )'],
+    ['a = round( dec = nmax( val = 1 val2 = 2 ) val = b ).', 'AbapRounding', 'RoundToTrunc: %s -> trunc( b )'],
+  ])('takes the argument of the call itself, not of a nested one: %s', (statement, group, expected) => {
+    const call = statement.replace(/^\w+ = (.*)\.$/, '$1');
+    const argument = call.replace(/^\w+\( (?:val = )?(.*) \)$/, '$1');
+    expect(mutate(`    ${statement}`, group)).toContain(expected.replace('%s', call).replace('%a', argument));
+  });
+
   it('removes COLLECT', () => {
     expect(mutate('    COLLECT ls INTO lt.', 'AbapItabModify')).toContain('CollectRemoval: COLLECT ls INTO lt. -> ');
   });
